@@ -23,4 +23,5 @@ enum AssistantClientMessagesItem: string
     case VoiceInput = "voice-input";
     case WorkflowNodeStarted = "workflow.node.started";
     case AssistantStarted = "assistant.started";
+    case GuardrailEvent = "guardrail-event";
 }

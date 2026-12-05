@@ -27,8 +27,10 @@ class AssistantModel extends JsonSerializableType
      *   |'openai'
      *   |'openrouter'
      *   |'perplexity-ai'
+     *   |'phonic'
      *   |'together-ai'
      *   |'xai'
+     *   |'vapi'
      *   |'_unknown'
      * ) $provider
      */
@@ -50,8 +52,10 @@ class AssistantModel extends JsonSerializableType
      *   |OpenAiModel
      *   |OpenRouterModel
      *   |PerplexityAiModel
+     *   |PhonicModel
      *   |TogetherAiModel
      *   |XaiModel
+     *   |VapiModel
      *   |mixed
      * ) $value
      */
@@ -74,8 +78,10 @@ class AssistantModel extends JsonSerializableType
      *   |'openai'
      *   |'openrouter'
      *   |'perplexity-ai'
+     *   |'phonic'
      *   |'together-ai'
      *   |'xai'
+     *   |'vapi'
      *   |'_unknown'
      * ),
      *   value: (
@@ -93,8 +99,10 @@ class AssistantModel extends JsonSerializableType
      *   |OpenAiModel
      *   |OpenRouterModel
      *   |PerplexityAiModel
+     *   |PhonicModel
      *   |TogetherAiModel
      *   |XaiModel
+     *   |VapiModel
      *   |mixed
      * ),
      * } $values
@@ -275,6 +283,18 @@ class AssistantModel extends JsonSerializableType
     }
 
     /**
+     * @param PhonicModel $phonic
+     * @return AssistantModel
+     */
+    public static function phonic(PhonicModel $phonic): AssistantModel
+    {
+        return new AssistantModel([
+            'provider' => 'phonic',
+            'value' => $phonic,
+        ]);
+    }
+
+    /**
      * @param TogetherAiModel $togetherAi
      * @return AssistantModel
      */
@@ -295,6 +315,18 @@ class AssistantModel extends JsonSerializableType
         return new AssistantModel([
             'provider' => 'xai',
             'value' => $xai,
+        ]);
+    }
+
+    /**
+     * @param VapiModel $vapi
+     * @return AssistantModel
+     */
+    public static function vapi(VapiModel $vapi): AssistantModel
+    {
+        return new AssistantModel([
+            'provider' => 'vapi',
+            'value' => $vapi,
         ]);
     }
 
@@ -609,6 +641,28 @@ class AssistantModel extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isPhonic(): bool
+    {
+        return $this->value instanceof PhonicModel && $this->provider === 'phonic';
+    }
+
+    /**
+     * @return PhonicModel
+     */
+    public function asPhonic(): PhonicModel
+    {
+        if (!($this->value instanceof PhonicModel && $this->provider === 'phonic')) {
+            throw new Exception(
+                "Expected phonic; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isTogetherAi(): bool
     {
         return $this->value instanceof TogetherAiModel && $this->provider === 'together-ai';
@@ -644,6 +698,28 @@ class AssistantModel extends JsonSerializableType
         if (!($this->value instanceof XaiModel && $this->provider === 'xai')) {
             throw new Exception(
                 "Expected xai; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isVapi(): bool
+    {
+        return $this->value instanceof VapiModel && $this->provider === 'vapi';
+    }
+
+    /**
+     * @return VapiModel
+     */
+    public function asVapi(): VapiModel
+    {
+        if (!($this->value instanceof VapiModel && $this->provider === 'vapi')) {
+            throw new Exception(
+                "Expected vapi; got " . $this->provider . " with value of type " . get_debug_type($this->value),
             );
         }
 
@@ -726,12 +802,20 @@ class AssistantModel extends JsonSerializableType
                 $value = $this->asPerplexityAi()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'phonic':
+                $value = $this->asPhonic()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'together-ai':
                 $value = $this->asTogetherAi()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case 'xai':
                 $value = $this->asXai()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'vapi':
+                $value = $this->asVapi()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case '_unknown':
@@ -824,11 +908,17 @@ class AssistantModel extends JsonSerializableType
             case 'perplexity-ai':
                 $args['value'] = PerplexityAiModel::jsonDeserialize($data);
                 break;
+            case 'phonic':
+                $args['value'] = PhonicModel::jsonDeserialize($data);
+                break;
             case 'together-ai':
                 $args['value'] = TogetherAiModel::jsonDeserialize($data);
                 break;
             case 'xai':
                 $args['value'] = XaiModel::jsonDeserialize($data);
+                break;
+            case 'vapi':
+                $args['value'] = VapiModel::jsonDeserialize($data);
                 break;
             case '_unknown':
             default:

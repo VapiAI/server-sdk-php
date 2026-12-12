@@ -6,6 +6,9 @@ use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 use Vapi\Core\Types\ArrayType;
 
+/**
+ * Controls artifacts generated and stored for calls, including recordings, packet captures, logs, transcripts, structured outputs, scorecards, and custom storage paths.
+ */
 class ArtifactPlan extends JsonSerializableType
 {
     /**
@@ -43,6 +46,8 @@ class ArtifactPlan extends JsonSerializableType
      * - Set to false if you have custom storage configured but want to store recordings on Vapi's storage for this assistant.
      * - Set to true (or leave unset) to use your custom storage for recordings when available.
      *
+     * If your organization has ZDR (zero data retention) or PCI enabled, recordings are never written to Vapi storage. In that case, false means "do not use my custom storage", so nothing is stored at all.
+     *
      * @default true
      *
      * @var ?bool $recordingUseCustomStorageEnabled
@@ -61,6 +66,15 @@ class ArtifactPlan extends JsonSerializableType
      */
     #[JsonProperty('videoRecordingEnabled')]
     public ?bool $videoRecordingEnabled;
+
+    /**
+     * Resolution of web call video recordings. Defaults to `720p`.
+     * Older web SDKs still use `720p` when retrying from the client.
+     *
+     * @var ?value-of<ArtifactPlanVideoRecordingResolution> $videoRecordingResolution
+     */
+    #[JsonProperty('videoRecordingResolution')]
+    public ?string $videoRecordingResolution;
 
     /**
      * @var ?bool $fullMessageHistoryEnabled This determines whether the artifact contains the full message history, even after handoff context engineering. Defaults to false.
@@ -105,6 +119,8 @@ class ArtifactPlan extends JsonSerializableType
      * - Set to false if you have custom storage configured but want to store packet captures on Vapi's storage for this assistant.
      * - Set to true (or leave unset) to use your custom storage for packet captures when available.
      *
+     * If your organization has ZDR (zero data retention) or PCI enabled, packet captures are never written to Vapi storage. In that case, false means "do not use my custom storage", so nothing is stored at all.
+     *
      * @default true
      *
      * @var ?bool $pcapUseCustomStorageEnabled
@@ -130,6 +146,8 @@ class ArtifactPlan extends JsonSerializableType
      * Usage:
      * - Set to false if you have custom storage configured but want to store logs on Vapi's storage for this assistant.
      * - Set to true (or leave unset) to use your custom storage for logs when available.
+     *
+     * If your organization has ZDR (zero data retention) or PCI enabled, logs are never written to Vapi storage. In that case, false means "do not use my custom storage", so nothing is stored at all.
      *
      * @default true
      *
@@ -219,6 +237,7 @@ class ArtifactPlan extends JsonSerializableType
      *   recordingFormat?: ?value-of<ArtifactPlanRecordingFormat>,
      *   recordingUseCustomStorageEnabled?: ?bool,
      *   videoRecordingEnabled?: ?bool,
+     *   videoRecordingResolution?: ?value-of<ArtifactPlanVideoRecordingResolution>,
      *   fullMessageHistoryEnabled?: ?bool,
      *   pcapEnabled?: ?bool,
      *   pcapS3PathPrefix?: ?string,
@@ -241,6 +260,7 @@ class ArtifactPlan extends JsonSerializableType
         $this->recordingFormat = $values['recordingFormat'] ?? null;
         $this->recordingUseCustomStorageEnabled = $values['recordingUseCustomStorageEnabled'] ?? null;
         $this->videoRecordingEnabled = $values['videoRecordingEnabled'] ?? null;
+        $this->videoRecordingResolution = $values['videoRecordingResolution'] ?? null;
         $this->fullMessageHistoryEnabled = $values['fullMessageHistoryEnabled'] ?? null;
         $this->pcapEnabled = $values['pcapEnabled'] ?? null;
         $this->pcapS3PathPrefix = $values['pcapS3PathPrefix'] ?? null;

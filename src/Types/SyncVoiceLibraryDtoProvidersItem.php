@@ -6,6 +6,7 @@ enum SyncVoiceLibraryDtoProvidersItem: string
 {
     case Vapi = "vapi";
     case ElevenLabs = "11labs";
+    case AssemblyAi = "assembly-ai";
     case Azure = "azure";
     case Cartesia = "cartesia";
     case CustomVoice = "custom-voice";
@@ -23,4 +24,6 @@ enum SyncVoiceLibraryDtoProvidersItem: string
     case Minimax = "minimax";
     case Wellsaid = "wellsaid";
     case Orpheus = "orpheus";
+    case Xai = "xai";
+    case Microsoft = "microsoft";
 }

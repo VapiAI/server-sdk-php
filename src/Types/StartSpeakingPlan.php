@@ -7,6 +7,9 @@ use Vapi\Core\Json\JsonProperty;
 use Vapi\Core\Types\Union;
 use Vapi\Core\Types\ArrayType;
 
+/**
+ * Controls when the assistant begins speaking after customer speech, including the minimum wait, endpointing strategy, and custom endpointing rules.
+ */
 class StartSpeakingPlan extends JsonSerializableType
 {
     /**
@@ -55,7 +58,7 @@ class StartSpeakingPlan extends JsonSerializableType
     public VapiSmartEndpointingPlan|LivekitSmartEndpointingPlan|CustomEndpointingModelSmartEndpointingPlan|null $smartEndpointingPlan;
 
     /**
-     * These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer's speech or the assistant's last message.
+     * These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer's speech or the assistant's last message. Customer regexes match speech fragments across a silent keypad entry and exclude the entry itself.
      *
      * Usage:
      * - If you have yes/no questions like "are you interested in a loan?", you can set a shorter timeout.

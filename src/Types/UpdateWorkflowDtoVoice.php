@@ -15,7 +15,8 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
 {
     /**
      * @var (
-     *    'azure'
+     *    'assembly-ai'
+     *   |'azure'
      *   |'cartesia'
      *   |'custom-voice'
      *   |'deepgram'
@@ -28,11 +29,12 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
      *   |'wellsaid'
      *   |'rime-ai'
      *   |'smallest-ai'
-     *   |'tavus'
      *   |'vapi'
      *   |'sesame'
      *   |'inworld'
      *   |'minimax'
+     *   |'xai'
+     *   |'microsoft'
      *   |'_unknown'
      * ) $provider
      */
@@ -40,7 +42,8 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
 
     /**
      * @var (
-     *    AzureVoice
+     *    AssemblyAiVoice
+     *   |AzureVoice
      *   |CartesiaVoice
      *   |CustomVoice
      *   |DeepgramVoice
@@ -53,11 +56,12 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
      *   |WellSaidVoice
      *   |RimeAiVoice
      *   |SmallestAiVoice
-     *   |TavusVoice
      *   |VapiVoice
      *   |SesameVoice
      *   |InworldVoice
      *   |MinimaxVoice
+     *   |XaiVoice
+     *   |MicrosoftVoice
      *   |mixed
      * ) $value
      */
@@ -66,7 +70,8 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
     /**
      * @param array{
      *   provider: (
-     *    'azure'
+     *    'assembly-ai'
+     *   |'azure'
      *   |'cartesia'
      *   |'custom-voice'
      *   |'deepgram'
@@ -79,15 +84,17 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
      *   |'wellsaid'
      *   |'rime-ai'
      *   |'smallest-ai'
-     *   |'tavus'
      *   |'vapi'
      *   |'sesame'
      *   |'inworld'
      *   |'minimax'
+     *   |'xai'
+     *   |'microsoft'
      *   |'_unknown'
      * ),
      *   value: (
-     *    AzureVoice
+     *    AssemblyAiVoice
+     *   |AzureVoice
      *   |CartesiaVoice
      *   |CustomVoice
      *   |DeepgramVoice
@@ -100,11 +107,12 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
      *   |WellSaidVoice
      *   |RimeAiVoice
      *   |SmallestAiVoice
-     *   |TavusVoice
      *   |VapiVoice
      *   |SesameVoice
      *   |InworldVoice
      *   |MinimaxVoice
+     *   |XaiVoice
+     *   |MicrosoftVoice
      *   |mixed
      * ),
      * } $values
@@ -114,6 +122,18 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
     ) {
         $this->provider = $values['provider'];
         $this->value = $values['value'];
+    }
+
+    /**
+     * @param AssemblyAiVoice $assemblyAi
+     * @return UpdateWorkflowDtoVoice
+     */
+    public static function assemblyAi(AssemblyAiVoice $assemblyAi): UpdateWorkflowDtoVoice
+    {
+        return new UpdateWorkflowDtoVoice([
+            'provider' => 'assembly-ai',
+            'value' => $assemblyAi,
+        ]);
     }
 
     /**
@@ -273,18 +293,6 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
     }
 
     /**
-     * @param TavusVoice $tavus
-     * @return UpdateWorkflowDtoVoice
-     */
-    public static function tavus(TavusVoice $tavus): UpdateWorkflowDtoVoice
-    {
-        return new UpdateWorkflowDtoVoice([
-            'provider' => 'tavus',
-            'value' => $tavus,
-        ]);
-    }
-
-    /**
      * @param VapiVoice $vapi
      * @return UpdateWorkflowDtoVoice
      */
@@ -330,6 +338,52 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
             'provider' => 'minimax',
             'value' => $minimax,
         ]);
+    }
+
+    /**
+     * @param XaiVoice $xai
+     * @return UpdateWorkflowDtoVoice
+     */
+    public static function xai(XaiVoice $xai): UpdateWorkflowDtoVoice
+    {
+        return new UpdateWorkflowDtoVoice([
+            'provider' => 'xai',
+            'value' => $xai,
+        ]);
+    }
+
+    /**
+     * @param MicrosoftVoice $microsoft
+     * @return UpdateWorkflowDtoVoice
+     */
+    public static function microsoft(MicrosoftVoice $microsoft): UpdateWorkflowDtoVoice
+    {
+        return new UpdateWorkflowDtoVoice([
+            'provider' => 'microsoft',
+            'value' => $microsoft,
+        ]);
+    }
+
+    /**
+     * @return bool
+     */
+    public function isAssemblyAi(): bool
+    {
+        return $this->value instanceof AssemblyAiVoice && $this->provider === 'assembly-ai';
+    }
+
+    /**
+     * @return AssemblyAiVoice
+     */
+    public function asAssemblyAi(): AssemblyAiVoice
+    {
+        if (!($this->value instanceof AssemblyAiVoice && $this->provider === 'assembly-ai')) {
+            throw new Exception(
+                "Expected assembly-ai; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
     }
 
     /**
@@ -621,28 +675,6 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
     /**
      * @return bool
      */
-    public function isTavus(): bool
-    {
-        return $this->value instanceof TavusVoice && $this->provider === 'tavus';
-    }
-
-    /**
-     * @return TavusVoice
-     */
-    public function asTavus(): TavusVoice
-    {
-        if (!($this->value instanceof TavusVoice && $this->provider === 'tavus')) {
-            throw new Exception(
-                "Expected tavus; got " . $this->provider . " with value of type " . get_debug_type($this->value),
-            );
-        }
-
-        return $this->value;
-    }
-
-    /**
-     * @return bool
-     */
     public function isVapi(): bool
     {
         return $this->value instanceof VapiVoice && $this->provider === 'vapi';
@@ -729,6 +761,50 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
     }
 
     /**
+     * @return bool
+     */
+    public function isXai(): bool
+    {
+        return $this->value instanceof XaiVoice && $this->provider === 'xai';
+    }
+
+    /**
+     * @return XaiVoice
+     */
+    public function asXai(): XaiVoice
+    {
+        if (!($this->value instanceof XaiVoice && $this->provider === 'xai')) {
+            throw new Exception(
+                "Expected xai; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isMicrosoft(): bool
+    {
+        return $this->value instanceof MicrosoftVoice && $this->provider === 'microsoft';
+    }
+
+    /**
+     * @return MicrosoftVoice
+     */
+    public function asMicrosoft(): MicrosoftVoice
+    {
+        if (!($this->value instanceof MicrosoftVoice && $this->provider === 'microsoft')) {
+            throw new Exception(
+                "Expected microsoft; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
      * @return string
      */
     public function __toString(): string
@@ -748,6 +824,10 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
         $result = array_merge($base, $result);
 
         switch ($this->provider) {
+            case 'assembly-ai':
+                $value = $this->asAssemblyAi()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'azure':
                 $value = $this->asAzure()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -800,10 +880,6 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
                 $value = $this->asSmallestAi()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
-            case 'tavus':
-                $value = $this->asTavus()->jsonSerialize();
-                $result = array_merge($value, $result);
-                break;
             case 'vapi':
                 $value = $this->asVapi()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -818,6 +894,14 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
                 break;
             case 'minimax':
                 $value = $this->asMinimax()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'xai':
+                $value = $this->asXai()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'microsoft':
+                $value = $this->asMicrosoft()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case '_unknown':
@@ -868,6 +952,9 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
 
         $args['provider'] = $provider;
         switch ($provider) {
+            case 'assembly-ai':
+                $args['value'] = AssemblyAiVoice::jsonDeserialize($data);
+                break;
             case 'azure':
                 $args['value'] = AzureVoice::jsonDeserialize($data);
                 break;
@@ -907,9 +994,6 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
             case 'smallest-ai':
                 $args['value'] = SmallestAiVoice::jsonDeserialize($data);
                 break;
-            case 'tavus':
-                $args['value'] = TavusVoice::jsonDeserialize($data);
-                break;
             case 'vapi':
                 $args['value'] = VapiVoice::jsonDeserialize($data);
                 break;
@@ -921,6 +1005,12 @@ class UpdateWorkflowDtoVoice extends JsonSerializableType
                 break;
             case 'minimax':
                 $args['value'] = MinimaxVoice::jsonDeserialize($data);
+                break;
+            case 'xai':
+                $args['value'] = XaiVoice::jsonDeserialize($data);
+                break;
+            case 'microsoft':
+                $args['value'] = MicrosoftVoice::jsonDeserialize($data);
                 break;
             case '_unknown':
             default:

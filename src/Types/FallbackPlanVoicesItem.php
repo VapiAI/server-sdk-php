@@ -10,7 +10,8 @@ class FallbackPlanVoicesItem extends JsonSerializableType
 {
     /**
      * @var (
-     *    'azure'
+     *    'assembly-ai'
+     *   |'azure'
      *   |'cartesia'
      *   |'hume'
      *   |'custom-voice'
@@ -23,10 +24,11 @@ class FallbackPlanVoicesItem extends JsonSerializableType
      *   |'wellsaid'
      *   |'rime-ai'
      *   |'smallest-ai'
-     *   |'tavus'
      *   |'neuphonic'
      *   |'sesame'
      *   |'inworld'
+     *   |'xai'
+     *   |'microsoft'
      *   |'_unknown'
      * ) $provider
      */
@@ -34,7 +36,8 @@ class FallbackPlanVoicesItem extends JsonSerializableType
 
     /**
      * @var (
-     *    FallbackAzureVoice
+     *    FallbackAssemblyAiVoice
+     *   |FallbackAzureVoice
      *   |FallbackCartesiaVoice
      *   |FallbackHumeVoice
      *   |FallbackCustomVoice
@@ -47,10 +50,11 @@ class FallbackPlanVoicesItem extends JsonSerializableType
      *   |FallbackWellSaidVoice
      *   |FallbackRimeAiVoice
      *   |FallbackSmallestAiVoice
-     *   |FallbackTavusVoice
      *   |FallbackNeuphonicVoice
      *   |FallbackSesameVoice
      *   |FallbackInworldVoice
+     *   |FallbackXaiVoice
+     *   |FallbackMicrosoftVoice
      *   |mixed
      * ) $value
      */
@@ -59,7 +63,8 @@ class FallbackPlanVoicesItem extends JsonSerializableType
     /**
      * @param array{
      *   provider: (
-     *    'azure'
+     *    'assembly-ai'
+     *   |'azure'
      *   |'cartesia'
      *   |'hume'
      *   |'custom-voice'
@@ -72,14 +77,16 @@ class FallbackPlanVoicesItem extends JsonSerializableType
      *   |'wellsaid'
      *   |'rime-ai'
      *   |'smallest-ai'
-     *   |'tavus'
      *   |'neuphonic'
      *   |'sesame'
      *   |'inworld'
+     *   |'xai'
+     *   |'microsoft'
      *   |'_unknown'
      * ),
      *   value: (
-     *    FallbackAzureVoice
+     *    FallbackAssemblyAiVoice
+     *   |FallbackAzureVoice
      *   |FallbackCartesiaVoice
      *   |FallbackHumeVoice
      *   |FallbackCustomVoice
@@ -92,10 +99,11 @@ class FallbackPlanVoicesItem extends JsonSerializableType
      *   |FallbackWellSaidVoice
      *   |FallbackRimeAiVoice
      *   |FallbackSmallestAiVoice
-     *   |FallbackTavusVoice
      *   |FallbackNeuphonicVoice
      *   |FallbackSesameVoice
      *   |FallbackInworldVoice
+     *   |FallbackXaiVoice
+     *   |FallbackMicrosoftVoice
      *   |mixed
      * ),
      * } $values
@@ -105,6 +113,18 @@ class FallbackPlanVoicesItem extends JsonSerializableType
     ) {
         $this->provider = $values['provider'];
         $this->value = $values['value'];
+    }
+
+    /**
+     * @param FallbackAssemblyAiVoice $assemblyAi
+     * @return FallbackPlanVoicesItem
+     */
+    public static function assemblyAi(FallbackAssemblyAiVoice $assemblyAi): FallbackPlanVoicesItem
+    {
+        return new FallbackPlanVoicesItem([
+            'provider' => 'assembly-ai',
+            'value' => $assemblyAi,
+        ]);
     }
 
     /**
@@ -264,18 +284,6 @@ class FallbackPlanVoicesItem extends JsonSerializableType
     }
 
     /**
-     * @param FallbackTavusVoice $tavus
-     * @return FallbackPlanVoicesItem
-     */
-    public static function tavus(FallbackTavusVoice $tavus): FallbackPlanVoicesItem
-    {
-        return new FallbackPlanVoicesItem([
-            'provider' => 'tavus',
-            'value' => $tavus,
-        ]);
-    }
-
-    /**
      * @param FallbackNeuphonicVoice $neuphonic
      * @return FallbackPlanVoicesItem
      */
@@ -309,6 +317,52 @@ class FallbackPlanVoicesItem extends JsonSerializableType
             'provider' => 'inworld',
             'value' => $inworld,
         ]);
+    }
+
+    /**
+     * @param FallbackXaiVoice $xai
+     * @return FallbackPlanVoicesItem
+     */
+    public static function xai(FallbackXaiVoice $xai): FallbackPlanVoicesItem
+    {
+        return new FallbackPlanVoicesItem([
+            'provider' => 'xai',
+            'value' => $xai,
+        ]);
+    }
+
+    /**
+     * @param FallbackMicrosoftVoice $microsoft
+     * @return FallbackPlanVoicesItem
+     */
+    public static function microsoft(FallbackMicrosoftVoice $microsoft): FallbackPlanVoicesItem
+    {
+        return new FallbackPlanVoicesItem([
+            'provider' => 'microsoft',
+            'value' => $microsoft,
+        ]);
+    }
+
+    /**
+     * @return bool
+     */
+    public function isAssemblyAi(): bool
+    {
+        return $this->value instanceof FallbackAssemblyAiVoice && $this->provider === 'assembly-ai';
+    }
+
+    /**
+     * @return FallbackAssemblyAiVoice
+     */
+    public function asAssemblyAi(): FallbackAssemblyAiVoice
+    {
+        if (!($this->value instanceof FallbackAssemblyAiVoice && $this->provider === 'assembly-ai')) {
+            throw new Exception(
+                "Expected assembly-ai; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
     }
 
     /**
@@ -600,28 +654,6 @@ class FallbackPlanVoicesItem extends JsonSerializableType
     /**
      * @return bool
      */
-    public function isTavus(): bool
-    {
-        return $this->value instanceof FallbackTavusVoice && $this->provider === 'tavus';
-    }
-
-    /**
-     * @return FallbackTavusVoice
-     */
-    public function asTavus(): FallbackTavusVoice
-    {
-        if (!($this->value instanceof FallbackTavusVoice && $this->provider === 'tavus')) {
-            throw new Exception(
-                "Expected tavus; got " . $this->provider . " with value of type " . get_debug_type($this->value),
-            );
-        }
-
-        return $this->value;
-    }
-
-    /**
-     * @return bool
-     */
     public function isNeuphonic(): bool
     {
         return $this->value instanceof FallbackNeuphonicVoice && $this->provider === 'neuphonic';
@@ -686,6 +718,50 @@ class FallbackPlanVoicesItem extends JsonSerializableType
     }
 
     /**
+     * @return bool
+     */
+    public function isXai(): bool
+    {
+        return $this->value instanceof FallbackXaiVoice && $this->provider === 'xai';
+    }
+
+    /**
+     * @return FallbackXaiVoice
+     */
+    public function asXai(): FallbackXaiVoice
+    {
+        if (!($this->value instanceof FallbackXaiVoice && $this->provider === 'xai')) {
+            throw new Exception(
+                "Expected xai; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isMicrosoft(): bool
+    {
+        return $this->value instanceof FallbackMicrosoftVoice && $this->provider === 'microsoft';
+    }
+
+    /**
+     * @return FallbackMicrosoftVoice
+     */
+    public function asMicrosoft(): FallbackMicrosoftVoice
+    {
+        if (!($this->value instanceof FallbackMicrosoftVoice && $this->provider === 'microsoft')) {
+            throw new Exception(
+                "Expected microsoft; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
      * @return string
      */
     public function __toString(): string
@@ -705,6 +781,10 @@ class FallbackPlanVoicesItem extends JsonSerializableType
         $result = array_merge($base, $result);
 
         switch ($this->provider) {
+            case 'assembly-ai':
+                $value = $this->asAssemblyAi()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'azure':
                 $value = $this->asAzure()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -757,10 +837,6 @@ class FallbackPlanVoicesItem extends JsonSerializableType
                 $value = $this->asSmallestAi()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
-            case 'tavus':
-                $value = $this->asTavus()->jsonSerialize();
-                $result = array_merge($value, $result);
-                break;
             case 'neuphonic':
                 $value = $this->asNeuphonic()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -771,6 +847,14 @@ class FallbackPlanVoicesItem extends JsonSerializableType
                 break;
             case 'inworld':
                 $value = $this->asInworld()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'xai':
+                $value = $this->asXai()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'microsoft':
+                $value = $this->asMicrosoft()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case '_unknown':
@@ -821,6 +905,9 @@ class FallbackPlanVoicesItem extends JsonSerializableType
 
         $args['provider'] = $provider;
         switch ($provider) {
+            case 'assembly-ai':
+                $args['value'] = FallbackAssemblyAiVoice::jsonDeserialize($data);
+                break;
             case 'azure':
                 $args['value'] = FallbackAzureVoice::jsonDeserialize($data);
                 break;
@@ -860,9 +947,6 @@ class FallbackPlanVoicesItem extends JsonSerializableType
             case 'smallest-ai':
                 $args['value'] = FallbackSmallestAiVoice::jsonDeserialize($data);
                 break;
-            case 'tavus':
-                $args['value'] = FallbackTavusVoice::jsonDeserialize($data);
-                break;
             case 'neuphonic':
                 $args['value'] = FallbackNeuphonicVoice::jsonDeserialize($data);
                 break;
@@ -871,6 +955,12 @@ class FallbackPlanVoicesItem extends JsonSerializableType
                 break;
             case 'inworld':
                 $args['value'] = FallbackInworldVoice::jsonDeserialize($data);
+                break;
+            case 'xai':
+                $args['value'] = FallbackXaiVoice::jsonDeserialize($data);
+                break;
+            case 'microsoft':
+                $args['value'] = FallbackMicrosoftVoice::jsonDeserialize($data);
                 break;
             case '_unknown':
             default:

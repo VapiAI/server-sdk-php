@@ -14,6 +14,7 @@ enum AssistantOverridesServerMessagesItem: string
     case LanguageChangeDetected = "language-change-detected";
     case ModelOutput = "model-output";
     case PhoneCallControl = "phone-call-control";
+    case ProviderFailed = "provider.failed";
     case SpeechUpdate = "speech-update";
     case StatusUpdate = "status-update";
     case Transcript = "transcript";
@@ -31,4 +32,5 @@ enum AssistantOverridesServerMessagesItem: string
     case SessionDeleted = "session.deleted";
     case CallDeleted = "call.deleted";
     case CallDeleteFailed = "call.delete.failed";
+    case CallArtifactUpload = "call.artifact.upload";
 }

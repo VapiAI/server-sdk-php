@@ -5,6 +5,9 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Configuration for synthesizing assistant speech with LMNT, including voice selection, language, speed, chunking, caching, and fallback settings.
+ */
 class LmntVoice extends JsonSerializableType
 {
     /**
@@ -14,13 +17,10 @@ class LmntVoice extends JsonSerializableType
     public ?bool $cachingEnabled;
 
     /**
-     * @var (
-     *    value-of<LmntVoiceIdEnum>
-     *   |string
-     * ) $voiceId This is the provider-specific ID that will be used.
+     * @var mixed $voiceId
      */
     #[JsonProperty('voiceId')]
-    public string $voiceId;
+    public mixed $voiceId;
 
     /**
      * @var ?float $speed This is the speed multiplier that will be used.
@@ -48,10 +48,7 @@ class LmntVoice extends JsonSerializableType
 
     /**
      * @param array{
-     *   voiceId: (
-     *    value-of<LmntVoiceIdEnum>
-     *   |string
-     * ),
+     *   voiceId: mixed,
      *   cachingEnabled?: ?bool,
      *   speed?: ?float,
      *   language?: ?value-of<LmntVoiceLanguage>,

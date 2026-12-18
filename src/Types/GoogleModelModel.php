@@ -4,6 +4,12 @@ namespace Vapi\Types;
 
 enum GoogleModelModel: string
 {
+    case GeminiLive1 = "gemini-live-1";
+    case Gemini4Live = "gemini-4-live";
+    case GeminiLiveDuplex1 = "gemini-live-duplex-1";
+    case Gemini38Flash = "gemini-3.8-flash";
+    case Gemini35Flash = "gemini-3.5-flash";
+    case Gemini31FlashLite = "gemini-3.1-flash-lite";
     case Gemini3FlashPreview = "gemini-3-flash-preview";
     case Gemini25Pro = "gemini-2.5-pro";
     case Gemini25Flash = "gemini-2.5-flash";

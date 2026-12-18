@@ -21,6 +21,7 @@ use Vapi\Types\CreateDeepSeekCredentialDto;
 use Vapi\Types\CreateGcpCredentialDto;
 use Vapi\Types\CreateGladiaCredentialDto;
 use Vapi\Types\CreateGoHighLevelCredentialDto;
+use Vapi\Types\CreateGoogleVertexCredentialDto;
 use Vapi\Types\CreateGoogleCredentialDto;
 use Vapi\Types\CreateGroqCredentialDto;
 use Vapi\Types\CreateInflectionAiCredentialDto;
@@ -34,6 +35,7 @@ use Vapi\Types\CreatePlayHtCredentialDto;
 use Vapi\Types\CreateRimeAiCredentialDto;
 use Vapi\Types\CreateRunpodCredentialDto;
 use Vapi\Types\CreateS3CredentialDto;
+use Vapi\Types\CreateS3CompatibleCredentialDto;
 use Vapi\Types\CreateSupabaseCredentialDto;
 use Vapi\Types\CreateSmallestAiCredentialDto;
 use Vapi\Types\CreateTavusCredentialDto;
@@ -43,12 +45,13 @@ use Vapi\Types\CreateVonageCredentialDto;
 use Vapi\Types\CreateWebhookCredentialDto;
 use Vapi\Types\CreateCustomCredentialDto;
 use Vapi\Types\CreateXAiCredentialDto;
+use Vapi\Types\CreateMicrosoftCredentialDto;
 use Vapi\Types\CreateNeuphonicCredentialDto;
 use Vapi\Types\CreateHumeCredentialDto;
 use Vapi\Types\CreateMistralCredentialDto;
 use Vapi\Types\CreateSpeechmaticsCredentialDto;
 use Vapi\Types\CreateSonioxCredentialDto;
-use Vapi\Types\CreateTrieveCredentialDto;
+use Vapi\Types\CreateReson8CredentialDto;
 use Vapi\Types\CreateGoogleCalendarOAuth2ClientCredentialDto;
 use Vapi\Types\CreateGoogleCalendarOAuth2AuthorizationCredentialDto;
 use Vapi\Types\CreateGoogleSheetsOAuth2AuthorizationCredentialDto;
@@ -84,6 +87,7 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |'gcp'
      *   |'gladia'
      *   |'gohighlevel'
+     *   |'google-vertex'
      *   |'google'
      *   |'groq'
      *   |'inflection-ai'
@@ -97,6 +101,7 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |'rime-ai'
      *   |'runpod'
      *   |'s3'
+     *   |'s3-compatible'
      *   |'supabase'
      *   |'smallest-ai'
      *   |'tavus'
@@ -106,12 +111,13 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |'webhook'
      *   |'custom-credential'
      *   |'xai'
+     *   |'microsoft'
      *   |'neuphonic'
      *   |'hume'
      *   |'mistral'
      *   |'speechmatics'
      *   |'soniox'
-     *   |'trieve'
+     *   |'reson8'
      *   |'google.calendar.oauth2-client'
      *   |'google.calendar.oauth2-authorization'
      *   |'google.sheets.oauth2-authorization'
@@ -147,6 +153,7 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |CreateGcpCredentialDto
      *   |CreateGladiaCredentialDto
      *   |CreateGoHighLevelCredentialDto
+     *   |CreateGoogleVertexCredentialDto
      *   |CreateGoogleCredentialDto
      *   |CreateGroqCredentialDto
      *   |CreateInflectionAiCredentialDto
@@ -160,6 +167,7 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |CreateRimeAiCredentialDto
      *   |CreateRunpodCredentialDto
      *   |CreateS3CredentialDto
+     *   |CreateS3CompatibleCredentialDto
      *   |CreateSupabaseCredentialDto
      *   |CreateSmallestAiCredentialDto
      *   |CreateTavusCredentialDto
@@ -169,12 +177,13 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |CreateWebhookCredentialDto
      *   |CreateCustomCredentialDto
      *   |CreateXAiCredentialDto
+     *   |CreateMicrosoftCredentialDto
      *   |CreateNeuphonicCredentialDto
      *   |CreateHumeCredentialDto
      *   |CreateMistralCredentialDto
      *   |CreateSpeechmaticsCredentialDto
      *   |CreateSonioxCredentialDto
-     *   |CreateTrieveCredentialDto
+     *   |CreateReson8CredentialDto
      *   |CreateGoogleCalendarOAuth2ClientCredentialDto
      *   |CreateGoogleCalendarOAuth2AuthorizationCredentialDto
      *   |CreateGoogleSheetsOAuth2AuthorizationCredentialDto
@@ -211,6 +220,7 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |'gcp'
      *   |'gladia'
      *   |'gohighlevel'
+     *   |'google-vertex'
      *   |'google'
      *   |'groq'
      *   |'inflection-ai'
@@ -224,6 +234,7 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |'rime-ai'
      *   |'runpod'
      *   |'s3'
+     *   |'s3-compatible'
      *   |'supabase'
      *   |'smallest-ai'
      *   |'tavus'
@@ -233,12 +244,13 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |'webhook'
      *   |'custom-credential'
      *   |'xai'
+     *   |'microsoft'
      *   |'neuphonic'
      *   |'hume'
      *   |'mistral'
      *   |'speechmatics'
      *   |'soniox'
-     *   |'trieve'
+     *   |'reson8'
      *   |'google.calendar.oauth2-client'
      *   |'google.calendar.oauth2-authorization'
      *   |'google.sheets.oauth2-authorization'
@@ -270,6 +282,7 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |CreateGcpCredentialDto
      *   |CreateGladiaCredentialDto
      *   |CreateGoHighLevelCredentialDto
+     *   |CreateGoogleVertexCredentialDto
      *   |CreateGoogleCredentialDto
      *   |CreateGroqCredentialDto
      *   |CreateInflectionAiCredentialDto
@@ -283,6 +296,7 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |CreateRimeAiCredentialDto
      *   |CreateRunpodCredentialDto
      *   |CreateS3CredentialDto
+     *   |CreateS3CompatibleCredentialDto
      *   |CreateSupabaseCredentialDto
      *   |CreateSmallestAiCredentialDto
      *   |CreateTavusCredentialDto
@@ -292,12 +306,13 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
      *   |CreateWebhookCredentialDto
      *   |CreateCustomCredentialDto
      *   |CreateXAiCredentialDto
+     *   |CreateMicrosoftCredentialDto
      *   |CreateNeuphonicCredentialDto
      *   |CreateHumeCredentialDto
      *   |CreateMistralCredentialDto
      *   |CreateSpeechmaticsCredentialDto
      *   |CreateSonioxCredentialDto
-     *   |CreateTrieveCredentialDto
+     *   |CreateReson8CredentialDto
      *   |CreateGoogleCalendarOAuth2ClientCredentialDto
      *   |CreateGoogleCalendarOAuth2AuthorizationCredentialDto
      *   |CreateGoogleSheetsOAuth2AuthorizationCredentialDto
@@ -536,6 +551,18 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
     }
 
     /**
+     * @param CreateGoogleVertexCredentialDto $googleVertex
+     * @return UpdateAssistantDtoCredentialsItem
+     */
+    public static function googleVertex(CreateGoogleVertexCredentialDto $googleVertex): UpdateAssistantDtoCredentialsItem
+    {
+        return new UpdateAssistantDtoCredentialsItem([
+            'provider' => 'google-vertex',
+            'value' => $googleVertex,
+        ]);
+    }
+
+    /**
      * @param CreateGoogleCredentialDto $google
      * @return UpdateAssistantDtoCredentialsItem
      */
@@ -692,6 +719,18 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
     }
 
     /**
+     * @param CreateS3CompatibleCredentialDto $s3Compatible
+     * @return UpdateAssistantDtoCredentialsItem
+     */
+    public static function s3Compatible(CreateS3CompatibleCredentialDto $s3Compatible): UpdateAssistantDtoCredentialsItem
+    {
+        return new UpdateAssistantDtoCredentialsItem([
+            'provider' => 's3-compatible',
+            'value' => $s3Compatible,
+        ]);
+    }
+
+    /**
      * @param CreateSupabaseCredentialDto $supabase
      * @return UpdateAssistantDtoCredentialsItem
      */
@@ -800,6 +839,18 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
     }
 
     /**
+     * @param CreateMicrosoftCredentialDto $microsoft
+     * @return UpdateAssistantDtoCredentialsItem
+     */
+    public static function microsoft(CreateMicrosoftCredentialDto $microsoft): UpdateAssistantDtoCredentialsItem
+    {
+        return new UpdateAssistantDtoCredentialsItem([
+            'provider' => 'microsoft',
+            'value' => $microsoft,
+        ]);
+    }
+
+    /**
      * @param CreateNeuphonicCredentialDto $neuphonic
      * @return UpdateAssistantDtoCredentialsItem
      */
@@ -860,14 +911,14 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
     }
 
     /**
-     * @param CreateTrieveCredentialDto $trieve
+     * @param CreateReson8CredentialDto $reson8
      * @return UpdateAssistantDtoCredentialsItem
      */
-    public static function trieve(CreateTrieveCredentialDto $trieve): UpdateAssistantDtoCredentialsItem
+    public static function reson8(CreateReson8CredentialDto $reson8): UpdateAssistantDtoCredentialsItem
     {
         return new UpdateAssistantDtoCredentialsItem([
-            'provider' => 'trieve',
-            'value' => $trieve,
+            'provider' => 'reson8',
+            'value' => $reson8,
         ]);
     }
 
@@ -1390,6 +1441,28 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isGoogleVertex(): bool
+    {
+        return $this->value instanceof CreateGoogleVertexCredentialDto && $this->provider === 'google-vertex';
+    }
+
+    /**
+     * @return CreateGoogleVertexCredentialDto
+     */
+    public function asGoogleVertex(): CreateGoogleVertexCredentialDto
+    {
+        if (!($this->value instanceof CreateGoogleVertexCredentialDto && $this->provider === 'google-vertex')) {
+            throw new Exception(
+                "Expected google-vertex; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isGoogle(): bool
     {
         return $this->value instanceof CreateGoogleCredentialDto && $this->provider === 'google';
@@ -1676,6 +1749,28 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isS3Compatible(): bool
+    {
+        return $this->value instanceof CreateS3CompatibleCredentialDto && $this->provider === 's3-compatible';
+    }
+
+    /**
+     * @return CreateS3CompatibleCredentialDto
+     */
+    public function asS3Compatible(): CreateS3CompatibleCredentialDto
+    {
+        if (!($this->value instanceof CreateS3CompatibleCredentialDto && $this->provider === 's3-compatible')) {
+            throw new Exception(
+                "Expected s3-compatible; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isSupabase(): bool
     {
         return $this->value instanceof CreateSupabaseCredentialDto && $this->provider === 'supabase';
@@ -1874,6 +1969,28 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isMicrosoft(): bool
+    {
+        return $this->value instanceof CreateMicrosoftCredentialDto && $this->provider === 'microsoft';
+    }
+
+    /**
+     * @return CreateMicrosoftCredentialDto
+     */
+    public function asMicrosoft(): CreateMicrosoftCredentialDto
+    {
+        if (!($this->value instanceof CreateMicrosoftCredentialDto && $this->provider === 'microsoft')) {
+            throw new Exception(
+                "Expected microsoft; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isNeuphonic(): bool
     {
         return $this->value instanceof CreateNeuphonicCredentialDto && $this->provider === 'neuphonic';
@@ -1984,19 +2101,19 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
     /**
      * @return bool
      */
-    public function isTrieve(): bool
+    public function isReson8(): bool
     {
-        return $this->value instanceof CreateTrieveCredentialDto && $this->provider === 'trieve';
+        return $this->value instanceof CreateReson8CredentialDto && $this->provider === 'reson8';
     }
 
     /**
-     * @return CreateTrieveCredentialDto
+     * @return CreateReson8CredentialDto
      */
-    public function asTrieve(): CreateTrieveCredentialDto
+    public function asReson8(): CreateReson8CredentialDto
     {
-        if (!($this->value instanceof CreateTrieveCredentialDto && $this->provider === 'trieve')) {
+        if (!($this->value instanceof CreateReson8CredentialDto && $this->provider === 'reson8')) {
             throw new Exception(
-                "Expected trieve; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+                "Expected reson8; got " . $this->provider . " with value of type " . get_debug_type($this->value),
             );
         }
 
@@ -2315,6 +2432,10 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
                 $value = $this->asGohighlevel()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'google-vertex':
+                $value = $this->asGoogleVertex()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'google':
                 $value = $this->asGoogle()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -2367,6 +2488,10 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
                 $value = $this->asS3()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 's3-compatible':
+                $value = $this->asS3Compatible()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'supabase':
                 $value = $this->asSupabase()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -2403,6 +2528,10 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
                 $value = $this->asXai()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'microsoft':
+                $value = $this->asMicrosoft()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'neuphonic':
                 $value = $this->asNeuphonic()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -2423,8 +2552,8 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
                 $value = $this->asSoniox()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
-            case 'trieve':
-                $value = $this->asTrieve()->jsonSerialize();
+            case 'reson8':
+                $value = $this->asReson8()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case 'google.calendar.oauth2-client':
@@ -2569,6 +2698,9 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
             case 'gohighlevel':
                 $args['value'] = CreateGoHighLevelCredentialDto::jsonDeserialize($data);
                 break;
+            case 'google-vertex':
+                $args['value'] = CreateGoogleVertexCredentialDto::jsonDeserialize($data);
+                break;
             case 'google':
                 $args['value'] = CreateGoogleCredentialDto::jsonDeserialize($data);
                 break;
@@ -2608,6 +2740,9 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
             case 's3':
                 $args['value'] = CreateS3CredentialDto::jsonDeserialize($data);
                 break;
+            case 's3-compatible':
+                $args['value'] = CreateS3CompatibleCredentialDto::jsonDeserialize($data);
+                break;
             case 'supabase':
                 $args['value'] = CreateSupabaseCredentialDto::jsonDeserialize($data);
                 break;
@@ -2635,6 +2770,9 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
             case 'xai':
                 $args['value'] = CreateXAiCredentialDto::jsonDeserialize($data);
                 break;
+            case 'microsoft':
+                $args['value'] = CreateMicrosoftCredentialDto::jsonDeserialize($data);
+                break;
             case 'neuphonic':
                 $args['value'] = CreateNeuphonicCredentialDto::jsonDeserialize($data);
                 break;
@@ -2650,8 +2788,8 @@ class UpdateAssistantDtoCredentialsItem extends JsonSerializableType
             case 'soniox':
                 $args['value'] = CreateSonioxCredentialDto::jsonDeserialize($data);
                 break;
-            case 'trieve':
-                $args['value'] = CreateTrieveCredentialDto::jsonDeserialize($data);
+            case 'reson8':
+                $args['value'] = CreateReson8CredentialDto::jsonDeserialize($data);
                 break;
             case 'google.calendar.oauth2-client':
                 $args['value'] = CreateGoogleCalendarOAuth2ClientCredentialDto::jsonDeserialize($data);

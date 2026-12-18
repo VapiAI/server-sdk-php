@@ -6,6 +6,9 @@ use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 use Vapi\Core\Types\ArrayType;
 
+/**
+ * Configuration for transcribing speech during assistant conversations with AssemblyAI, including language, streaming model, endpointing, vocabulary, and fallback settings.
+ */
 class AssemblyAiTranscriber extends JsonSerializableType
 {
     /**
@@ -15,9 +18,28 @@ class AssemblyAiTranscriber extends JsonSerializableType
     public ?string $language;
 
     /**
+     * @var ?string $realtimeUrl
+     */
+    #[JsonProperty('realtimeUrl')]
+    public ?string $realtimeUrl;
+
+    /**
+     * @var ?array<string> $wordBoost
+     */
+    #[JsonProperty('wordBoost'), ArrayType(['string'])]
+    public ?array $wordBoost;
+
+    /**
+     * @var ?float $endUtteranceSilenceThreshold
+     */
+    #[JsonProperty('endUtteranceSilenceThreshold')]
+    public ?float $endUtteranceSilenceThreshold;
+
+    /**
      * Transcripts below this confidence threshold will be discarded.
      *
-     * @default 0.4
+     * Defaults to 0.4 for legacy streaming models. Universal Pro models do not
+     * filter by confidence unless this field is explicitly set.
      *
      * @var ?float $confidenceThreshold
      */
@@ -86,8 +108,52 @@ class AssemblyAiTranscriber extends JsonSerializableType
     public ?bool $vadAssistedEndpointingEnabled;
 
     /**
+     * This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.
+     *
+     * @default 'balanced'
+     *
+     * @var ?value-of<AssemblyAiTranscriberMode> $mode
+     */
+    #[JsonProperty('mode')]
+    public ?string $mode;
+
+    /**
+     * @var ?string $prompt This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
+     */
+    #[JsonProperty('prompt')]
+    public ?string $prompt;
+
+    /**
+     * @var ?string $agentContext This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
+     */
+    #[JsonProperty('agentContext')]
+    public ?string $agentContext;
+
+    /**
+     * When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.
+     * `agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).
+     * Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
+     *
+     * @default false
+     *
+     * @var ?bool $agentContextAutoUpdateEnabled
+     */
+    #[JsonProperty('agentContextAutoUpdateEnabled')]
+    public ?bool $agentContextAutoUpdateEnabled;
+
+    /**
+     * These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.
+     * `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.
+     *
+     * @var ?array<value-of<AssemblyAiTranscriberLanguageCodesItem>> $languageCodes
+     */
+    #[JsonProperty('languageCodes'), ArrayType(['string'])]
+    public ?array $languageCodes;
+
+    /**
      * This is the speech model used for the streaming session.
-     * Note: Keyterms prompting is not supported with multilingual streaming.
+     * Keyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.
+     * assemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.
      * @default 'universal-streaming-english'
      *
      * @var ?value-of<AssemblyAiTranscriberSpeechModel> $speechModel
@@ -96,32 +162,14 @@ class AssemblyAiTranscriber extends JsonSerializableType
     public ?string $speechModel;
 
     /**
-     * @var ?string $realtimeUrl The WebSocket URL that the transcriber connects to.
-     */
-    #[JsonProperty('realtimeUrl')]
-    public ?string $realtimeUrl;
-
-    /**
-     * @var ?array<string> $wordBoost Add up to 2500 characters of custom vocabulary.
-     */
-    #[JsonProperty('wordBoost'), ArrayType(['string'])]
-    public ?array $wordBoost;
-
-    /**
      * Keyterms prompting improves recognition accuracy for specific words and phrases.
      * Can include up to 100 keyterms, each up to 50 characters.
-     * Costs an additional $0.04/hour when enabled.
+     * Costs an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.
      *
      * @var ?array<string> $keytermsPrompt
      */
     #[JsonProperty('keytermsPrompt'), ArrayType(['string'])]
     public ?array $keytermsPrompt;
-
-    /**
-     * @var ?float $endUtteranceSilenceThreshold The duration of the end utterance silence threshold in milliseconds.
-     */
-    #[JsonProperty('endUtteranceSilenceThreshold')]
-    public ?float $endUtteranceSilenceThreshold;
 
     /**
      * Disable partial transcripts.
@@ -141,6 +189,9 @@ class AssemblyAiTranscriber extends JsonSerializableType
     /**
      * @param array{
      *   language?: ?value-of<AssemblyAiTranscriberLanguage>,
+     *   realtimeUrl?: ?string,
+     *   wordBoost?: ?array<string>,
+     *   endUtteranceSilenceThreshold?: ?float,
      *   confidenceThreshold?: ?float,
      *   formatTurns?: ?bool,
      *   endOfTurnConfidenceThreshold?: ?float,
@@ -148,11 +199,13 @@ class AssemblyAiTranscriber extends JsonSerializableType
      *   wordFinalizationMaxWaitTime?: ?float,
      *   maxTurnSilence?: ?float,
      *   vadAssistedEndpointingEnabled?: ?bool,
+     *   mode?: ?value-of<AssemblyAiTranscriberMode>,
+     *   prompt?: ?string,
+     *   agentContext?: ?string,
+     *   agentContextAutoUpdateEnabled?: ?bool,
+     *   languageCodes?: ?array<value-of<AssemblyAiTranscriberLanguageCodesItem>>,
      *   speechModel?: ?value-of<AssemblyAiTranscriberSpeechModel>,
-     *   realtimeUrl?: ?string,
-     *   wordBoost?: ?array<string>,
      *   keytermsPrompt?: ?array<string>,
-     *   endUtteranceSilenceThreshold?: ?float,
      *   disablePartialTranscripts?: ?bool,
      *   fallbackPlan?: ?FallbackTranscriberPlan,
      * } $values
@@ -161,6 +214,9 @@ class AssemblyAiTranscriber extends JsonSerializableType
         array $values = [],
     ) {
         $this->language = $values['language'] ?? null;
+        $this->realtimeUrl = $values['realtimeUrl'] ?? null;
+        $this->wordBoost = $values['wordBoost'] ?? null;
+        $this->endUtteranceSilenceThreshold = $values['endUtteranceSilenceThreshold'] ?? null;
         $this->confidenceThreshold = $values['confidenceThreshold'] ?? null;
         $this->formatTurns = $values['formatTurns'] ?? null;
         $this->endOfTurnConfidenceThreshold = $values['endOfTurnConfidenceThreshold'] ?? null;
@@ -168,11 +224,13 @@ class AssemblyAiTranscriber extends JsonSerializableType
         $this->wordFinalizationMaxWaitTime = $values['wordFinalizationMaxWaitTime'] ?? null;
         $this->maxTurnSilence = $values['maxTurnSilence'] ?? null;
         $this->vadAssistedEndpointingEnabled = $values['vadAssistedEndpointingEnabled'] ?? null;
+        $this->mode = $values['mode'] ?? null;
+        $this->prompt = $values['prompt'] ?? null;
+        $this->agentContext = $values['agentContext'] ?? null;
+        $this->agentContextAutoUpdateEnabled = $values['agentContextAutoUpdateEnabled'] ?? null;
+        $this->languageCodes = $values['languageCodes'] ?? null;
         $this->speechModel = $values['speechModel'] ?? null;
-        $this->realtimeUrl = $values['realtimeUrl'] ?? null;
-        $this->wordBoost = $values['wordBoost'] ?? null;
         $this->keytermsPrompt = $values['keytermsPrompt'] ?? null;
-        $this->endUtteranceSilenceThreshold = $values['endUtteranceSilenceThreshold'] ?? null;
         $this->disablePartialTranscripts = $values['disablePartialTranscripts'] ?? null;
         $this->fallbackPlan = $values['fallbackPlan'] ?? null;
     }

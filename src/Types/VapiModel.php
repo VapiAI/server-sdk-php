@@ -35,16 +35,65 @@ class VapiModel extends JsonSerializableType
     public ?array $toolIds;
 
     /**
+     * These are version-pinned references to tools. Each entry pins a specific
+     * version of a tool by `(toolId, version)`. When the same `toolId` appears
+     * in both `toolIds` and `toolRefs[]`, the `toolRefs` pin wins (the
+     * `toolIds` entry is dropped at write time).
+     *
+     * @var ?array<ToolRef> $toolRefs
+     */
+    #[JsonProperty('toolRefs'), ArrayType([ToolRef::class])]
+    public ?array $toolRefs;
+
+    /**
+     * [BETA] Skills are in private beta, by invite only. See the
+     * [Skills guide](https://docs.vapi.ai/assistants/skills).
+     *
+     * These are the skills the assistant can load during the call. Each id
+     * follows the skill's latest version. To pin a version, use `skillRefs`;
+     * a skill in both lists keeps only its pin. An assistant can have at most
+     * 20 skills.
+     *
+     * Skills are meant for saved assistants: attach them to a saved assistant
+     * and reference it by `assistantId`. An inline (transient) assistant on
+     * `POST /call` skips the checks a save runs, such as the 20-skill cap,
+     * duplicate pins and the versioning a pin needs, so pass a saved
+     * assistant there too. Configurations stored to run later (saved squads,
+     * scheduled and batch calls, campaigns, sessions and similar) refuse
+     * skills with a 400 in any assistant model they hold.
+     *
+     * @var ?array<string> $skillIds
+     */
+    #[JsonProperty('skillIds'), ArrayType(['string'])]
+    public ?array $skillIds;
+
+    /**
+     * [BETA] Skills are in private beta, by invite only. See the
+     * [Skills guide](https://docs.vapi.ai/assistants/skills).
+     *
+     * These are version-pinned references to skills. Each entry pins a specific
+     * version of a skill by `(skillId, version)`, and each skill can be pinned
+     * once. A new pin needs assistant versioning on for the organization. When
+     * a skill is in both `skillIds` and `skillRefs`, the pin wins.
+     *
+     * Where skills can be attached is described on `skillIds`.
+     *
+     * @var ?array<SkillRef> $skillRefs
+     */
+    #[JsonProperty('skillRefs'), ArrayType([SkillRef::class])]
+    public ?array $skillRefs;
+
+    /**
      * @var ?CreateCustomKnowledgeBaseDto $knowledgeBase These are the options for the knowledge base.
      */
     #[JsonProperty('knowledgeBase')]
     public ?CreateCustomKnowledgeBaseDto $knowledgeBase;
 
     /**
-     * @var value-of<VapiModelProvider> $provider
+     * @var ?string $model This is the Vapi model: `sapien`.
      */
-    #[JsonProperty('provider')]
-    public string $provider;
+    #[JsonProperty('model')]
+    public ?string $model;
 
     /**
      * @var ?string $workflowId This is the workflow that will be used for the call. To use a transient workflow, use `workflow` instead.
@@ -59,22 +108,10 @@ class VapiModel extends JsonSerializableType
     public ?WorkflowUserEditable $workflow;
 
     /**
-     * @var string $model This is the name of the model. Ex. cognitivecomputations/dolphin-mixtral-8x7b
-     */
-    #[JsonProperty('model')]
-    public string $model;
-
-    /**
-     * @var ?float $temperature This is the temperature that will be used for calls. Default is 0 to leverage caching for lower latency.
+     * @var ?float $temperature This is the temperature that will be used for calls. Default is 0.5.
      */
     #[JsonProperty('temperature')]
     public ?float $temperature;
-
-    /**
-     * @var ?float $maxTokens This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250.
-     */
-    #[JsonProperty('maxTokens')]
-    public ?float $maxTokens;
 
     /**
      * This determines whether we detect user's emotion while they speak and send it as an additional info to model.
@@ -102,33 +139,35 @@ class VapiModel extends JsonSerializableType
 
     /**
      * @param array{
-     *   provider: value-of<VapiModelProvider>,
-     *   model: string,
      *   messages?: ?array<OpenAiMessage>,
      *   tools?: ?array<VapiModelToolsItem>,
      *   toolIds?: ?array<string>,
+     *   toolRefs?: ?array<ToolRef>,
+     *   skillIds?: ?array<string>,
+     *   skillRefs?: ?array<SkillRef>,
      *   knowledgeBase?: ?CreateCustomKnowledgeBaseDto,
+     *   model?: ?string,
      *   workflowId?: ?string,
      *   workflow?: ?WorkflowUserEditable,
      *   temperature?: ?float,
-     *   maxTokens?: ?float,
      *   emotionRecognitionEnabled?: ?bool,
      *   numFastTurns?: ?float,
      * } $values
      */
     public function __construct(
-        array $values,
+        array $values = [],
     ) {
         $this->messages = $values['messages'] ?? null;
         $this->tools = $values['tools'] ?? null;
         $this->toolIds = $values['toolIds'] ?? null;
+        $this->toolRefs = $values['toolRefs'] ?? null;
+        $this->skillIds = $values['skillIds'] ?? null;
+        $this->skillRefs = $values['skillRefs'] ?? null;
         $this->knowledgeBase = $values['knowledgeBase'] ?? null;
-        $this->provider = $values['provider'];
+        $this->model = $values['model'] ?? null;
         $this->workflowId = $values['workflowId'] ?? null;
         $this->workflow = $values['workflow'] ?? null;
-        $this->model = $values['model'];
         $this->temperature = $values['temperature'] ?? null;
-        $this->maxTokens = $values['maxTokens'] ?? null;
         $this->emotionRecognitionEnabled = $values['emotionRecognitionEnabled'] ?? null;
         $this->numFastTurns = $values['numFastTurns'] ?? null;
     }

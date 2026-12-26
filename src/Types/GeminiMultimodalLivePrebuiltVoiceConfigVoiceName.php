@@ -4,9 +4,9 @@ namespace Vapi\Types;
 
 enum GeminiMultimodalLivePrebuiltVoiceConfigVoiceName: string
 {
-    case Puck = "Puck";
     case Charon = "Charon";
-    case Kore = "Kore";
     case Fenrir = "Fenrir";
+    case Puck = "Puck";
+    case Kore = "Kore";
     case Aoede = "Aoede";
 }

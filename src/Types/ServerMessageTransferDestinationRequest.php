@@ -14,10 +14,27 @@ class ServerMessageTransferDestinationRequest extends JsonSerializableType
     public ?ServerMessageTransferDestinationRequestPhoneNumber $phoneNumber;
 
     /**
+     * This is the version label (e.g. `v3`) of the assistant the call was
+     * configured with. `null` for inline assistants, squad/workflow calls,
+     * pre-resolution assistant-request messages, and orgs not on
+     * assistant versioning.
+     *
+     * @var ?string $assistantVersion
+     */
+    #[JsonProperty('assistantVersion')]
+    public ?string $assistantVersion;
+
+    /**
      * @var value-of<ServerMessageTransferDestinationRequestType> $type This is the type of the message. "transfer-destination-request" is sent when the model is requesting transfer but destination is unknown.
      */
     #[JsonProperty('type')]
     public string $type;
+
+    /**
+     * @var ?ToolCall $toolCall This is the tool call that triggered the transfer destination request, including its function name and arguments.
+     */
+    #[JsonProperty('toolCall')]
+    public ?ToolCall $toolCall;
 
     /**
      * @var ?float $timestamp This is the timestamp of the message.
@@ -63,6 +80,8 @@ class ServerMessageTransferDestinationRequest extends JsonSerializableType
      * @param array{
      *   type: value-of<ServerMessageTransferDestinationRequestType>,
      *   phoneNumber?: ?ServerMessageTransferDestinationRequestPhoneNumber,
+     *   assistantVersion?: ?string,
+     *   toolCall?: ?ToolCall,
      *   timestamp?: ?float,
      *   artifact?: ?Artifact,
      *   assistant?: ?CreateAssistantDto,
@@ -75,7 +94,9 @@ class ServerMessageTransferDestinationRequest extends JsonSerializableType
         array $values,
     ) {
         $this->phoneNumber = $values['phoneNumber'] ?? null;
+        $this->assistantVersion = $values['assistantVersion'] ?? null;
         $this->type = $values['type'];
+        $this->toolCall = $values['toolCall'] ?? null;
         $this->timestamp = $values['timestamp'] ?? null;
         $this->artifact = $values['artifact'] ?? null;
         $this->assistant = $values['assistant'] ?? null;

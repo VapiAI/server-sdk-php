@@ -7,10 +7,13 @@ use Vapi\Core\Json\JsonProperty;
 use DateTime;
 use Vapi\Core\Types\Date;
 
+/**
+ * OAuth 2.0 session tokens and expiration used to authenticate integration requests.
+ */
 class Oauth2AuthenticationSession extends JsonSerializableType
 {
     /**
-     * @var ?string $accessToken This is the OAuth2 access token.
+     * @var ?string $accessToken This is the OAuth2 access token. This is not returned in the API.
      */
     #[JsonProperty('accessToken')]
     public ?string $accessToken;
@@ -22,7 +25,7 @@ class Oauth2AuthenticationSession extends JsonSerializableType
     public ?DateTime $expiresAt;
 
     /**
-     * @var ?string $refreshToken This is the OAuth2 refresh token.
+     * @var ?string $refreshToken This is the OAuth2 refresh token. This is not returned in the API.
      */
     #[JsonProperty('refreshToken')]
     public ?string $refreshToken;

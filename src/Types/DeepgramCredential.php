@@ -52,7 +52,11 @@ class DeepgramCredential extends JsonSerializableType
     public ?string $name;
 
     /**
-     * @var ?string $apiUrl This can be used to point to an onprem Deepgram instance. Defaults to api.deepgram.com.
+     * This is the URL of the Deepgram API to use. Defaults to your region's endpoint, such as api.deepgram.com.
+     * In `POST /credential` and `PATCH /credential/{id}`, a host outside `deepgram.com`, such as a self-hosted instance, requires [Vapi's approval](https://docs.vapi.ai/providers/integrations#use-a-self-hosted-deepgram-or-cartesia-endpoint) for your organization.
+     * Flux transcription and text-to-speech over WebSocket do not use this URL.
+     *
+     * @var ?string $apiUrl
      */
     #[JsonProperty('apiUrl')]
     public ?string $apiUrl;

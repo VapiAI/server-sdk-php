@@ -6,10 +6,13 @@ use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 use Vapi\Core\Types\ArrayType;
 
+/**
+ * Configuration for sending assistant call traces to Langfuse, including prompt version linkage, trace naming, tags, and metadata.
+ */
 class LangfuseObservabilityPlan extends JsonSerializableType
 {
     /**
-     * @var value-of<LangfuseObservabilityPlanProvider> $provider
+     * @var value-of<LangfuseObservabilityPlanProvider> $provider Routes assistant call observability data to Langfuse.
      */
     #[JsonProperty('provider')]
     public string $provider;
@@ -45,6 +48,18 @@ class LangfuseObservabilityPlan extends JsonSerializableType
     public ?string $traceName;
 
     /**
+     * The Langfuse environment to assign to the trace, such as "production" or "staging". Environments let you separate traces from different deployments and filter them in the Langfuse UI. https://langfuse.com/docs/observability/features/environments
+     *
+     * Must be at most 40 characters, contain only lowercase letters, numbers, hyphens and underscores, and must not start with "langfuse".
+     *
+     * Defaults to "default" if not provided.
+     *
+     * @var ?string $environment
+     */
+    #[JsonProperty('environment')]
+    public ?string $environment;
+
+    /**
      * @var array<string> $tags This is an array of tags to be added to the Langfuse trace. Tags allow you to categorize and filter traces. https://langfuse.com/docs/tracing-features/tags
      */
     #[JsonProperty('tags'), ArrayType(['string'])]
@@ -66,6 +81,7 @@ class LangfuseObservabilityPlan extends JsonSerializableType
      *   promptName?: ?string,
      *   promptVersion?: ?float,
      *   traceName?: ?string,
+     *   environment?: ?string,
      *   metadata?: ?array<string, mixed>,
      * } $values
      */
@@ -76,6 +92,7 @@ class LangfuseObservabilityPlan extends JsonSerializableType
         $this->promptName = $values['promptName'] ?? null;
         $this->promptVersion = $values['promptVersion'] ?? null;
         $this->traceName = $values['traceName'] ?? null;
+        $this->environment = $values['environment'] ?? null;
         $this->tags = $values['tags'];
         $this->metadata = $values['metadata'] ?? null;
     }

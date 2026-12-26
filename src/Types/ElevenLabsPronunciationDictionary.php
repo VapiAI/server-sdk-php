@@ -20,12 +20,6 @@ class ElevenLabsPronunciationDictionary extends JsonSerializableType
     public string $dictionaryName;
 
     /**
-     * @var string $createdBy The user ID of the creator
-     */
-    #[JsonProperty('createdBy')]
-    public string $createdBy;
-
-    /**
      * @var float $creationTimeUnix The creation time in Unix timestamp
      */
     #[JsonProperty('creationTimeUnix')]
@@ -59,7 +53,6 @@ class ElevenLabsPronunciationDictionary extends JsonSerializableType
      * @param array{
      *   pronunciationDictionaryId: string,
      *   dictionaryName: string,
-     *   createdBy: string,
      *   creationTimeUnix: float,
      *   versionId: string,
      *   versionRulesNum: float,
@@ -72,7 +65,6 @@ class ElevenLabsPronunciationDictionary extends JsonSerializableType
     ) {
         $this->pronunciationDictionaryId = $values['pronunciationDictionaryId'];
         $this->dictionaryName = $values['dictionaryName'];
-        $this->createdBy = $values['createdBy'];
         $this->creationTimeUnix = $values['creationTimeUnix'];
         $this->versionId = $values['versionId'];
         $this->versionRulesNum = $values['versionRulesNum'];

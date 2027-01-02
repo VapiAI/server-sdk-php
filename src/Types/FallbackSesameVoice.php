@@ -5,6 +5,9 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Fallback configuration for synthesizing assistant speech with Sesame, including voice and model selection, chunking, and caching.
+ */
 class FallbackSesameVoice extends JsonSerializableType
 {
     /**
@@ -14,7 +17,10 @@ class FallbackSesameVoice extends JsonSerializableType
     public ?bool $cachingEnabled;
 
     /**
-     * @var string $voiceId This is the provider-specific ID that will be used.
+     * @var (
+     *    value-of<FallbackSesameVoiceVoiceIdZero>
+     *   |string
+     * ) $voiceId Use a built-in Sesame voice name or a custom voice UUID.
      */
     #[JsonProperty('voiceId')]
     public string $voiceId;
@@ -33,7 +39,10 @@ class FallbackSesameVoice extends JsonSerializableType
 
     /**
      * @param array{
-     *   voiceId: string,
+     *   voiceId: (
+     *    value-of<FallbackSesameVoiceVoiceIdZero>
+     *   |string
+     * ),
      *   model: value-of<FallbackSesameVoiceModel>,
      *   cachingEnabled?: ?bool,
      *   chunkPlan?: ?ChunkPlan,

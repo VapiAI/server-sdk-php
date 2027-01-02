@@ -5,6 +5,9 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Fallback configuration for synthesizing assistant speech with Inworld, including voice and model selection, language, temperature, speaking rate, chunking, and caching.
+ */
 class FallbackInworldVoice extends JsonSerializableType
 {
     /**
@@ -31,7 +34,10 @@ class FallbackInworldVoice extends JsonSerializableType
      * • he: Yael, Oren
      * • ar: Nour, Omar
      *
-     * @var value-of<FallbackInworldVoiceVoiceId> $voiceId
+     * @var (
+     *    value-of<FallbackInworldVoiceVoiceIdZero>
+     *   |string
+     * ) $voiceId
      */
     #[JsonProperty('voiceId')]
     public string $voiceId;
@@ -59,6 +65,15 @@ class FallbackInworldVoice extends JsonSerializableType
     public ?float $temperature;
 
     /**
+     * Controls how expressive `inworld-tts-2` is. Only supported on `inworld-tts-2`, which ignores `temperature`. If not provided, Inworld uses `BALANCED`.
+     * See https://docs.inworld.ai/tts/capabilities/generating-audio for more details.
+     *
+     * @var ?value-of<FallbackInworldVoiceDeliveryMode> $deliveryMode
+     */
+    #[JsonProperty('deliveryMode')]
+    public ?string $deliveryMode;
+
+    /**
      * A floating point number between 0.5, inclusive, and 1.5, inclusive. If equal to null or not provided, the model's default speaking speed of 1.0 will be used.
      * Values above 0.8 are recommended for higher quality.
      * See https://docs.inworld.ai/docs/tts/capabilities/generating-audio#additional-configurations for more details.
@@ -76,11 +91,15 @@ class FallbackInworldVoice extends JsonSerializableType
 
     /**
      * @param array{
-     *   voiceId: value-of<FallbackInworldVoiceVoiceId>,
+     *   voiceId: (
+     *    value-of<FallbackInworldVoiceVoiceIdZero>
+     *   |string
+     * ),
      *   cachingEnabled?: ?bool,
      *   model?: ?value-of<FallbackInworldVoiceModel>,
      *   languageCode?: ?value-of<FallbackInworldVoiceLanguageCode>,
      *   temperature?: ?float,
+     *   deliveryMode?: ?value-of<FallbackInworldVoiceDeliveryMode>,
      *   speakingRate?: ?float,
      *   chunkPlan?: ?ChunkPlan,
      * } $values
@@ -93,6 +112,7 @@ class FallbackInworldVoice extends JsonSerializableType
         $this->model = $values['model'] ?? null;
         $this->languageCode = $values['languageCode'] ?? null;
         $this->temperature = $values['temperature'] ?? null;
+        $this->deliveryMode = $values['deliveryMode'] ?? null;
         $this->speakingRate = $values['speakingRate'] ?? null;
         $this->chunkPlan = $values['chunkPlan'] ?? null;
     }

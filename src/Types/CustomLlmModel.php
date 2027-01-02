@@ -6,6 +6,9 @@ use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 use Vapi\Core\Types\ArrayType;
 
+/**
+ * Configuration for generating assistant responses through a custom language model endpoint, including server URL, headers, metadata, prompts, tools, and generation settings.
+ */
 class CustomLlmModel extends JsonSerializableType
 {
     /**
@@ -35,10 +38,88 @@ class CustomLlmModel extends JsonSerializableType
     public ?array $toolIds;
 
     /**
+     * These are version-pinned references to tools. Each entry pins a specific
+     * version of a tool by `(toolId, version)`. When the same `toolId` appears
+     * in both `toolIds` and `toolRefs[]`, the `toolRefs` pin wins (the
+     * `toolIds` entry is dropped at write time).
+     *
+     * @var ?array<ToolRef> $toolRefs
+     */
+    #[JsonProperty('toolRefs'), ArrayType([ToolRef::class])]
+    public ?array $toolRefs;
+
+    /**
+     * [BETA] Skills are in private beta, by invite only. See the
+     * [Skills guide](https://docs.vapi.ai/assistants/skills).
+     *
+     * These are the skills the assistant can load during the call. Each id
+     * follows the skill's latest version. To pin a version, use `skillRefs`;
+     * a skill in both lists keeps only its pin. An assistant can have at most
+     * 20 skills.
+     *
+     * Skills are meant for saved assistants: attach them to a saved assistant
+     * and reference it by `assistantId`. An inline (transient) assistant on
+     * `POST /call` skips the checks a save runs, such as the 20-skill cap,
+     * duplicate pins and the versioning a pin needs, so pass a saved
+     * assistant there too. Configurations stored to run later (saved squads,
+     * scheduled and batch calls, campaigns, sessions and similar) refuse
+     * skills with a 400 in any assistant model they hold.
+     *
+     * @var ?array<string> $skillIds
+     */
+    #[JsonProperty('skillIds'), ArrayType(['string'])]
+    public ?array $skillIds;
+
+    /**
+     * [BETA] Skills are in private beta, by invite only. See the
+     * [Skills guide](https://docs.vapi.ai/assistants/skills).
+     *
+     * These are version-pinned references to skills. Each entry pins a specific
+     * version of a skill by `(skillId, version)`, and each skill can be pinned
+     * once. A new pin needs assistant versioning on for the organization. When
+     * a skill is in both `skillIds` and `skillRefs`, the pin wins.
+     *
+     * Where skills can be attached is described on `skillIds`.
+     *
+     * @var ?array<SkillRef> $skillRefs
+     */
+    #[JsonProperty('skillRefs'), ArrayType([SkillRef::class])]
+    public ?array $skillRefs;
+
+    /**
      * @var ?CreateCustomKnowledgeBaseDto $knowledgeBase These are the options for the knowledge base.
      */
     #[JsonProperty('knowledgeBase')]
     public ?CreateCustomKnowledgeBaseDto $knowledgeBase;
+
+    /**
+     * On live HTTPS calls, send temperature and max_tokens only when the model
+     * configuration sets temperature and maxTokens, respectively.
+     * This overrides top-level values from destructured metadata.
+     * Does not apply to chat, Evals, WebSocket, or workflow requests.
+     *
+     * @var ?bool $defaultsOmitEnabled
+     */
+    #[JsonProperty('defaultsOmitEnabled')]
+    public ?bool $defaultsOmitEnabled;
+
+    /**
+     * Additional top-level request fields for live HTTPS calls. Allowed fields
+     * override destructured metadata. Reserved keys: assistant, call, customer,
+     * function_call, functions, max_tokens, messages, metadata, model, n,
+     * parallel_tool_calls, phoneNumber, store, stream, stream_options,
+     * temperature, timestamp, tool_choice, tools. Use defaultsOmitEnabled to omit unset
+     * temperature and max_tokens. Null is not a deletion instruction; null
+     * and empty values may not survive an API read or dashboard publish.
+     * An assistant override replaces the saved extraBody entirely. Use {} in an
+     * override to clear it.
+     * Do not include secrets: the assembled request is logged.
+     * Does not apply to chat, Evals, WebSocket, or workflow requests.
+     *
+     * @var ?array<string, mixed> $extraBody
+     */
+    #[JsonProperty('extraBody'), ArrayType(['string' => 'mixed'])]
+    public ?array $extraBody;
 
     /**
      * This determines whether metadata is sent in requests to the custom provider.
@@ -90,13 +171,19 @@ class CustomLlmModel extends JsonSerializableType
     public string $model;
 
     /**
-     * @var ?float $temperature This is the temperature that will be used for calls. Default is 0 to leverage caching for lower latency.
+     * @var ?float $temperature This is the temperature that will be used for calls. Default is 0.5.
      */
     #[JsonProperty('temperature')]
     public ?float $temperature;
 
     /**
-     * @var ?float $maxTokens This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250.
+     * This is the max number of tokens that the assistant will be allowed to generate
+     * in each turn of the conversation. Default is 250.
+     * On gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied
+     * unless you set one. The Claude models send their 128,000-token maximum.
+     * Reasoning uses output tokens, so a small cap can leave the reply empty.
+     *
+     * @var ?float $maxTokens
      */
     #[JsonProperty('maxTokens')]
     public ?float $maxTokens;
@@ -132,7 +219,12 @@ class CustomLlmModel extends JsonSerializableType
      *   messages?: ?array<OpenAiMessage>,
      *   tools?: ?array<CustomLlmModelToolsItem>,
      *   toolIds?: ?array<string>,
+     *   toolRefs?: ?array<ToolRef>,
+     *   skillIds?: ?array<string>,
+     *   skillRefs?: ?array<SkillRef>,
      *   knowledgeBase?: ?CreateCustomKnowledgeBaseDto,
+     *   defaultsOmitEnabled?: ?bool,
+     *   extraBody?: ?array<string, mixed>,
      *   metadataSendMode?: ?value-of<CustomLlmModelMetadataSendMode>,
      *   headers?: ?array<string, string>,
      *   wordLevelConfidenceEnabled?: ?bool,
@@ -149,7 +241,12 @@ class CustomLlmModel extends JsonSerializableType
         $this->messages = $values['messages'] ?? null;
         $this->tools = $values['tools'] ?? null;
         $this->toolIds = $values['toolIds'] ?? null;
+        $this->toolRefs = $values['toolRefs'] ?? null;
+        $this->skillIds = $values['skillIds'] ?? null;
+        $this->skillRefs = $values['skillRefs'] ?? null;
         $this->knowledgeBase = $values['knowledgeBase'] ?? null;
+        $this->defaultsOmitEnabled = $values['defaultsOmitEnabled'] ?? null;
+        $this->extraBody = $values['extraBody'] ?? null;
         $this->metadataSendMode = $values['metadataSendMode'] ?? null;
         $this->headers = $values['headers'] ?? null;
         $this->url = $values['url'];

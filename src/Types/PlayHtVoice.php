@@ -5,6 +5,9 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Configuration for synthesizing assistant speech with PlayHT, including voice and model selection, language, emotion and style guidance, chunking, caching, and fallback settings.
+ */
 class PlayHtVoice extends JsonSerializableType
 {
     /**
@@ -14,13 +17,10 @@ class PlayHtVoice extends JsonSerializableType
     public ?bool $cachingEnabled;
 
     /**
-     * @var (
-     *    value-of<PlayHtVoiceIdEnum>
-     *   |string
-     * ) $voiceId This is the provider-specific ID that will be used.
+     * @var mixed $voiceId
      */
     #[JsonProperty('voiceId')]
-    public string $voiceId;
+    public mixed $voiceId;
 
     /**
      * @var ?float $speed This is the speed multiplier that will be used.
@@ -84,10 +84,7 @@ class PlayHtVoice extends JsonSerializableType
 
     /**
      * @param array{
-     *   voiceId: (
-     *    value-of<PlayHtVoiceIdEnum>
-     *   |string
-     * ),
+     *   voiceId: mixed,
      *   cachingEnabled?: ?bool,
      *   speed?: ?float,
      *   temperature?: ?float,

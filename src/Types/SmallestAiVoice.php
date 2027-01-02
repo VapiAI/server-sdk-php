@@ -5,6 +5,9 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Configuration for synthesizing assistant speech with Smallest AI, including voice and model selection, speed, chunking, caching, and fallback settings.
+ */
 class SmallestAiVoice extends JsonSerializableType
 {
     /**
@@ -14,13 +17,10 @@ class SmallestAiVoice extends JsonSerializableType
     public ?bool $cachingEnabled;
 
     /**
-     * @var (
-     *    value-of<SmallestAiVoiceIdEnum>
-     *   |string
-     * ) $voiceId This is the provider-specific ID that will be used.
+     * @var mixed $voiceId
      */
     #[JsonProperty('voiceId')]
-    public string $voiceId;
+    public mixed $voiceId;
 
     /**
      * @var ?value-of<SmallestAiVoiceModel> $model Smallest AI voice model to use. Defaults to 'lightning' when not specified.
@@ -48,10 +48,7 @@ class SmallestAiVoice extends JsonSerializableType
 
     /**
      * @param array{
-     *   voiceId: (
-     *    value-of<SmallestAiVoiceIdEnum>
-     *   |string
-     * ),
+     *   voiceId: mixed,
      *   cachingEnabled?: ?bool,
      *   model?: ?value-of<SmallestAiVoiceModel>,
      *   speed?: ?float,

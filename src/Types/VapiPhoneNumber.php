@@ -8,6 +8,9 @@ use Vapi\Core\Types\ArrayType;
 use DateTime;
 use Vapi\Core\Types\Date;
 
+/**
+ * A Vapi-managed phone number or SIP URI, including its authentication, routing, hooks, server settings, and lifecycle metadata.
+ */
 class VapiPhoneNumber extends JsonSerializableType
 {
     /**
@@ -28,6 +31,12 @@ class VapiPhoneNumber extends JsonSerializableType
      */
     #[JsonProperty('hooks'), ArrayType([VapiPhoneNumberHooksItem::class])]
     public ?array $hooks;
+
+    /**
+     * @var ?string $numberDesiredAreaCode A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.
+     */
+    #[JsonProperty('numberDesiredAreaCode')]
+    public ?string $numberDesiredAreaCode;
 
     /**
      * @var string $id This is the unique identifier for the phone number.
@@ -116,12 +125,6 @@ class VapiPhoneNumber extends JsonSerializableType
     public ?Server $server;
 
     /**
-     * @var ?string $numberDesiredAreaCode This is the area code of the phone number to purchase.
-     */
-    #[JsonProperty('numberDesiredAreaCode')]
-    public ?string $numberDesiredAreaCode;
-
-    /**
      * This is the SIP URI of the phone number. You can SIP INVITE this. The assistant attached to this number will answer.
      *
      * This is case-insensitive.
@@ -149,6 +152,7 @@ class VapiPhoneNumber extends JsonSerializableType
      *   updatedAt: DateTime,
      *   fallbackDestination?: ?VapiPhoneNumberFallbackDestination,
      *   hooks?: ?array<VapiPhoneNumberHooksItem>,
+     *   numberDesiredAreaCode?: ?string,
      *   status?: ?value-of<VapiPhoneNumberStatus>,
      *   number?: ?string,
      *   name?: ?string,
@@ -156,7 +160,6 @@ class VapiPhoneNumber extends JsonSerializableType
      *   workflowId?: ?string,
      *   squadId?: ?string,
      *   server?: ?Server,
-     *   numberDesiredAreaCode?: ?string,
      *   sipUri?: ?string,
      *   authentication?: ?SipAuthentication,
      * } $values
@@ -166,6 +169,7 @@ class VapiPhoneNumber extends JsonSerializableType
     ) {
         $this->fallbackDestination = $values['fallbackDestination'] ?? null;
         $this->hooks = $values['hooks'] ?? null;
+        $this->numberDesiredAreaCode = $values['numberDesiredAreaCode'] ?? null;
         $this->id = $values['id'];
         $this->orgId = $values['orgId'];
         $this->createdAt = $values['createdAt'];
@@ -177,7 +181,6 @@ class VapiPhoneNumber extends JsonSerializableType
         $this->workflowId = $values['workflowId'] ?? null;
         $this->squadId = $values['squadId'] ?? null;
         $this->server = $values['server'] ?? null;
-        $this->numberDesiredAreaCode = $values['numberDesiredAreaCode'] ?? null;
         $this->sipUri = $values['sipUri'] ?? null;
         $this->authentication = $values['authentication'] ?? null;
     }

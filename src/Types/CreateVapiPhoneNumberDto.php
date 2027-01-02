@@ -6,6 +6,9 @@ use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 use Vapi\Core\Types\ArrayType;
 
+/**
+ * Configuration used to provision a Vapi-managed phone number or connect a SIP URI, with optional routing and authentication settings.
+ */
 class CreateVapiPhoneNumberDto extends JsonSerializableType
 {
     /**
@@ -28,7 +31,7 @@ class CreateVapiPhoneNumberDto extends JsonSerializableType
     public ?array $hooks;
 
     /**
-     * @var ?string $numberDesiredAreaCode This is the area code of the phone number to purchase.
+     * @var ?string $numberDesiredAreaCode A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.
      */
     #[JsonProperty('numberDesiredAreaCode')]
     public ?string $numberDesiredAreaCode;

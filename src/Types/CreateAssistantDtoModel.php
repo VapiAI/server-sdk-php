@@ -27,8 +27,11 @@ class CreateAssistantDtoModel extends JsonSerializableType
      *   |'openai'
      *   |'openrouter'
      *   |'perplexity-ai'
+     *   |'phonic'
+     *   |'rime-ai'
      *   |'together-ai'
      *   |'xai'
+     *   |'vapi'
      *   |'_unknown'
      * ) $provider
      */
@@ -50,8 +53,11 @@ class CreateAssistantDtoModel extends JsonSerializableType
      *   |OpenAiModel
      *   |OpenRouterModel
      *   |PerplexityAiModel
+     *   |PhonicModel
+     *   |RimeAiModel
      *   |TogetherAiModel
      *   |XaiModel
+     *   |VapiModel
      *   |mixed
      * ) $value
      */
@@ -74,8 +80,11 @@ class CreateAssistantDtoModel extends JsonSerializableType
      *   |'openai'
      *   |'openrouter'
      *   |'perplexity-ai'
+     *   |'phonic'
+     *   |'rime-ai'
      *   |'together-ai'
      *   |'xai'
+     *   |'vapi'
      *   |'_unknown'
      * ),
      *   value: (
@@ -93,8 +102,11 @@ class CreateAssistantDtoModel extends JsonSerializableType
      *   |OpenAiModel
      *   |OpenRouterModel
      *   |PerplexityAiModel
+     *   |PhonicModel
+     *   |RimeAiModel
      *   |TogetherAiModel
      *   |XaiModel
+     *   |VapiModel
      *   |mixed
      * ),
      * } $values
@@ -275,6 +287,30 @@ class CreateAssistantDtoModel extends JsonSerializableType
     }
 
     /**
+     * @param PhonicModel $phonic
+     * @return CreateAssistantDtoModel
+     */
+    public static function phonic(PhonicModel $phonic): CreateAssistantDtoModel
+    {
+        return new CreateAssistantDtoModel([
+            'provider' => 'phonic',
+            'value' => $phonic,
+        ]);
+    }
+
+    /**
+     * @param RimeAiModel $rimeAi
+     * @return CreateAssistantDtoModel
+     */
+    public static function rimeAi(RimeAiModel $rimeAi): CreateAssistantDtoModel
+    {
+        return new CreateAssistantDtoModel([
+            'provider' => 'rime-ai',
+            'value' => $rimeAi,
+        ]);
+    }
+
+    /**
      * @param TogetherAiModel $togetherAi
      * @return CreateAssistantDtoModel
      */
@@ -295,6 +331,18 @@ class CreateAssistantDtoModel extends JsonSerializableType
         return new CreateAssistantDtoModel([
             'provider' => 'xai',
             'value' => $xai,
+        ]);
+    }
+
+    /**
+     * @param VapiModel $vapi
+     * @return CreateAssistantDtoModel
+     */
+    public static function vapi(VapiModel $vapi): CreateAssistantDtoModel
+    {
+        return new CreateAssistantDtoModel([
+            'provider' => 'vapi',
+            'value' => $vapi,
         ]);
     }
 
@@ -609,6 +657,50 @@ class CreateAssistantDtoModel extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isPhonic(): bool
+    {
+        return $this->value instanceof PhonicModel && $this->provider === 'phonic';
+    }
+
+    /**
+     * @return PhonicModel
+     */
+    public function asPhonic(): PhonicModel
+    {
+        if (!($this->value instanceof PhonicModel && $this->provider === 'phonic')) {
+            throw new Exception(
+                "Expected phonic; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isRimeAi(): bool
+    {
+        return $this->value instanceof RimeAiModel && $this->provider === 'rime-ai';
+    }
+
+    /**
+     * @return RimeAiModel
+     */
+    public function asRimeAi(): RimeAiModel
+    {
+        if (!($this->value instanceof RimeAiModel && $this->provider === 'rime-ai')) {
+            throw new Exception(
+                "Expected rime-ai; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isTogetherAi(): bool
     {
         return $this->value instanceof TogetherAiModel && $this->provider === 'together-ai';
@@ -644,6 +736,28 @@ class CreateAssistantDtoModel extends JsonSerializableType
         if (!($this->value instanceof XaiModel && $this->provider === 'xai')) {
             throw new Exception(
                 "Expected xai; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isVapi(): bool
+    {
+        return $this->value instanceof VapiModel && $this->provider === 'vapi';
+    }
+
+    /**
+     * @return VapiModel
+     */
+    public function asVapi(): VapiModel
+    {
+        if (!($this->value instanceof VapiModel && $this->provider === 'vapi')) {
+            throw new Exception(
+                "Expected vapi; got " . $this->provider . " with value of type " . get_debug_type($this->value),
             );
         }
 
@@ -726,12 +840,24 @@ class CreateAssistantDtoModel extends JsonSerializableType
                 $value = $this->asPerplexityAi()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'phonic':
+                $value = $this->asPhonic()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'rime-ai':
+                $value = $this->asRimeAi()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'together-ai':
                 $value = $this->asTogetherAi()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case 'xai':
                 $value = $this->asXai()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'vapi':
+                $value = $this->asVapi()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case '_unknown':
@@ -824,11 +950,20 @@ class CreateAssistantDtoModel extends JsonSerializableType
             case 'perplexity-ai':
                 $args['value'] = PerplexityAiModel::jsonDeserialize($data);
                 break;
+            case 'phonic':
+                $args['value'] = PhonicModel::jsonDeserialize($data);
+                break;
+            case 'rime-ai':
+                $args['value'] = RimeAiModel::jsonDeserialize($data);
+                break;
             case 'together-ai':
                 $args['value'] = TogetherAiModel::jsonDeserialize($data);
                 break;
             case 'xai':
                 $args['value'] = XaiModel::jsonDeserialize($data);
+                break;
+            case 'vapi':
+                $args['value'] = VapiModel::jsonDeserialize($data);
                 break;
             case '_unknown':
             default:

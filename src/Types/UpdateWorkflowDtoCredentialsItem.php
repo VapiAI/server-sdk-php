@@ -28,10 +28,12 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |'gcp'
      *   |'gladia'
      *   |'gohighlevel'
+     *   |'google-vertex'
      *   |'google'
      *   |'groq'
      *   |'inflection-ai'
      *   |'langfuse'
+     *   |'datadog'
      *   |'lmnt'
      *   |'make'
      *   |'openai'
@@ -41,6 +43,7 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |'rime-ai'
      *   |'runpod'
      *   |'s3'
+     *   |'s3-compatible'
      *   |'supabase'
      *   |'smallest-ai'
      *   |'tavus'
@@ -50,12 +53,13 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |'webhook'
      *   |'custom-credential'
      *   |'xai'
+     *   |'microsoft'
      *   |'neuphonic'
      *   |'hume'
      *   |'mistral'
      *   |'speechmatics'
      *   |'soniox'
-     *   |'trieve'
+     *   |'reson8'
      *   |'google.calendar.oauth2-client'
      *   |'google.calendar.oauth2-authorization'
      *   |'google.sheets.oauth2-authorization'
@@ -91,10 +95,12 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |CreateGcpCredentialDto
      *   |CreateGladiaCredentialDto
      *   |CreateGoHighLevelCredentialDto
+     *   |CreateGoogleVertexCredentialDto
      *   |CreateGoogleCredentialDto
      *   |CreateGroqCredentialDto
      *   |CreateInflectionAiCredentialDto
      *   |CreateLangfuseCredentialDto
+     *   |CreateDatadogCredentialDto
      *   |CreateLmntCredentialDto
      *   |CreateMakeCredentialDto
      *   |CreateOpenAiCredentialDto
@@ -104,6 +110,7 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |CreateRimeAiCredentialDto
      *   |CreateRunpodCredentialDto
      *   |CreateS3CredentialDto
+     *   |CreateS3CompatibleCredentialDto
      *   |CreateSupabaseCredentialDto
      *   |CreateSmallestAiCredentialDto
      *   |CreateTavusCredentialDto
@@ -113,12 +120,13 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |CreateWebhookCredentialDto
      *   |CreateCustomCredentialDto
      *   |CreateXAiCredentialDto
+     *   |CreateMicrosoftCredentialDto
      *   |CreateNeuphonicCredentialDto
      *   |CreateHumeCredentialDto
      *   |CreateMistralCredentialDto
      *   |CreateSpeechmaticsCredentialDto
      *   |CreateSonioxCredentialDto
-     *   |CreateTrieveCredentialDto
+     *   |CreateReson8CredentialDto
      *   |CreateGoogleCalendarOAuth2ClientCredentialDto
      *   |CreateGoogleCalendarOAuth2AuthorizationCredentialDto
      *   |CreateGoogleSheetsOAuth2AuthorizationCredentialDto
@@ -155,10 +163,12 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |'gcp'
      *   |'gladia'
      *   |'gohighlevel'
+     *   |'google-vertex'
      *   |'google'
      *   |'groq'
      *   |'inflection-ai'
      *   |'langfuse'
+     *   |'datadog'
      *   |'lmnt'
      *   |'make'
      *   |'openai'
@@ -168,6 +178,7 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |'rime-ai'
      *   |'runpod'
      *   |'s3'
+     *   |'s3-compatible'
      *   |'supabase'
      *   |'smallest-ai'
      *   |'tavus'
@@ -177,12 +188,13 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |'webhook'
      *   |'custom-credential'
      *   |'xai'
+     *   |'microsoft'
      *   |'neuphonic'
      *   |'hume'
      *   |'mistral'
      *   |'speechmatics'
      *   |'soniox'
-     *   |'trieve'
+     *   |'reson8'
      *   |'google.calendar.oauth2-client'
      *   |'google.calendar.oauth2-authorization'
      *   |'google.sheets.oauth2-authorization'
@@ -214,10 +226,12 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |CreateGcpCredentialDto
      *   |CreateGladiaCredentialDto
      *   |CreateGoHighLevelCredentialDto
+     *   |CreateGoogleVertexCredentialDto
      *   |CreateGoogleCredentialDto
      *   |CreateGroqCredentialDto
      *   |CreateInflectionAiCredentialDto
      *   |CreateLangfuseCredentialDto
+     *   |CreateDatadogCredentialDto
      *   |CreateLmntCredentialDto
      *   |CreateMakeCredentialDto
      *   |CreateOpenAiCredentialDto
@@ -227,6 +241,7 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |CreateRimeAiCredentialDto
      *   |CreateRunpodCredentialDto
      *   |CreateS3CredentialDto
+     *   |CreateS3CompatibleCredentialDto
      *   |CreateSupabaseCredentialDto
      *   |CreateSmallestAiCredentialDto
      *   |CreateTavusCredentialDto
@@ -236,12 +251,13 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
      *   |CreateWebhookCredentialDto
      *   |CreateCustomCredentialDto
      *   |CreateXAiCredentialDto
+     *   |CreateMicrosoftCredentialDto
      *   |CreateNeuphonicCredentialDto
      *   |CreateHumeCredentialDto
      *   |CreateMistralCredentialDto
      *   |CreateSpeechmaticsCredentialDto
      *   |CreateSonioxCredentialDto
-     *   |CreateTrieveCredentialDto
+     *   |CreateReson8CredentialDto
      *   |CreateGoogleCalendarOAuth2ClientCredentialDto
      *   |CreateGoogleCalendarOAuth2AuthorizationCredentialDto
      *   |CreateGoogleSheetsOAuth2AuthorizationCredentialDto
@@ -480,6 +496,18 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
     }
 
     /**
+     * @param CreateGoogleVertexCredentialDto $googleVertex
+     * @return UpdateWorkflowDtoCredentialsItem
+     */
+    public static function googleVertex(CreateGoogleVertexCredentialDto $googleVertex): UpdateWorkflowDtoCredentialsItem
+    {
+        return new UpdateWorkflowDtoCredentialsItem([
+            'provider' => 'google-vertex',
+            'value' => $googleVertex,
+        ]);
+    }
+
+    /**
      * @param CreateGoogleCredentialDto $google
      * @return UpdateWorkflowDtoCredentialsItem
      */
@@ -524,6 +552,18 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
         return new UpdateWorkflowDtoCredentialsItem([
             'provider' => 'langfuse',
             'value' => $langfuse,
+        ]);
+    }
+
+    /**
+     * @param CreateDatadogCredentialDto $datadog
+     * @return UpdateWorkflowDtoCredentialsItem
+     */
+    public static function datadog(CreateDatadogCredentialDto $datadog): UpdateWorkflowDtoCredentialsItem
+    {
+        return new UpdateWorkflowDtoCredentialsItem([
+            'provider' => 'datadog',
+            'value' => $datadog,
         ]);
     }
 
@@ -636,6 +676,18 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
     }
 
     /**
+     * @param CreateS3CompatibleCredentialDto $s3Compatible
+     * @return UpdateWorkflowDtoCredentialsItem
+     */
+    public static function s3Compatible(CreateS3CompatibleCredentialDto $s3Compatible): UpdateWorkflowDtoCredentialsItem
+    {
+        return new UpdateWorkflowDtoCredentialsItem([
+            'provider' => 's3-compatible',
+            'value' => $s3Compatible,
+        ]);
+    }
+
+    /**
      * @param CreateSupabaseCredentialDto $supabase
      * @return UpdateWorkflowDtoCredentialsItem
      */
@@ -744,6 +796,18 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
     }
 
     /**
+     * @param CreateMicrosoftCredentialDto $microsoft
+     * @return UpdateWorkflowDtoCredentialsItem
+     */
+    public static function microsoft(CreateMicrosoftCredentialDto $microsoft): UpdateWorkflowDtoCredentialsItem
+    {
+        return new UpdateWorkflowDtoCredentialsItem([
+            'provider' => 'microsoft',
+            'value' => $microsoft,
+        ]);
+    }
+
+    /**
      * @param CreateNeuphonicCredentialDto $neuphonic
      * @return UpdateWorkflowDtoCredentialsItem
      */
@@ -804,14 +868,14 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
     }
 
     /**
-     * @param CreateTrieveCredentialDto $trieve
+     * @param CreateReson8CredentialDto $reson8
      * @return UpdateWorkflowDtoCredentialsItem
      */
-    public static function trieve(CreateTrieveCredentialDto $trieve): UpdateWorkflowDtoCredentialsItem
+    public static function reson8(CreateReson8CredentialDto $reson8): UpdateWorkflowDtoCredentialsItem
     {
         return new UpdateWorkflowDtoCredentialsItem([
-            'provider' => 'trieve',
-            'value' => $trieve,
+            'provider' => 'reson8',
+            'value' => $reson8,
         ]);
     }
 
@@ -1334,6 +1398,28 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isGoogleVertex(): bool
+    {
+        return $this->value instanceof CreateGoogleVertexCredentialDto && $this->provider === 'google-vertex';
+    }
+
+    /**
+     * @return CreateGoogleVertexCredentialDto
+     */
+    public function asGoogleVertex(): CreateGoogleVertexCredentialDto
+    {
+        if (!($this->value instanceof CreateGoogleVertexCredentialDto && $this->provider === 'google-vertex')) {
+            throw new Exception(
+                "Expected google-vertex; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isGoogle(): bool
     {
         return $this->value instanceof CreateGoogleCredentialDto && $this->provider === 'google';
@@ -1413,6 +1499,28 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
         if (!($this->value instanceof CreateLangfuseCredentialDto && $this->provider === 'langfuse')) {
             throw new Exception(
                 "Expected langfuse; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isDatadog(): bool
+    {
+        return $this->value instanceof CreateDatadogCredentialDto && $this->provider === 'datadog';
+    }
+
+    /**
+     * @return CreateDatadogCredentialDto
+     */
+    public function asDatadog(): CreateDatadogCredentialDto
+    {
+        if (!($this->value instanceof CreateDatadogCredentialDto && $this->provider === 'datadog')) {
+            throw new Exception(
+                "Expected datadog; got " . $this->provider . " with value of type " . get_debug_type($this->value),
             );
         }
 
@@ -1620,6 +1728,28 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isS3Compatible(): bool
+    {
+        return $this->value instanceof CreateS3CompatibleCredentialDto && $this->provider === 's3-compatible';
+    }
+
+    /**
+     * @return CreateS3CompatibleCredentialDto
+     */
+    public function asS3Compatible(): CreateS3CompatibleCredentialDto
+    {
+        if (!($this->value instanceof CreateS3CompatibleCredentialDto && $this->provider === 's3-compatible')) {
+            throw new Exception(
+                "Expected s3-compatible; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isSupabase(): bool
     {
         return $this->value instanceof CreateSupabaseCredentialDto && $this->provider === 'supabase';
@@ -1818,6 +1948,28 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isMicrosoft(): bool
+    {
+        return $this->value instanceof CreateMicrosoftCredentialDto && $this->provider === 'microsoft';
+    }
+
+    /**
+     * @return CreateMicrosoftCredentialDto
+     */
+    public function asMicrosoft(): CreateMicrosoftCredentialDto
+    {
+        if (!($this->value instanceof CreateMicrosoftCredentialDto && $this->provider === 'microsoft')) {
+            throw new Exception(
+                "Expected microsoft; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isNeuphonic(): bool
     {
         return $this->value instanceof CreateNeuphonicCredentialDto && $this->provider === 'neuphonic';
@@ -1928,19 +2080,19 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
     /**
      * @return bool
      */
-    public function isTrieve(): bool
+    public function isReson8(): bool
     {
-        return $this->value instanceof CreateTrieveCredentialDto && $this->provider === 'trieve';
+        return $this->value instanceof CreateReson8CredentialDto && $this->provider === 'reson8';
     }
 
     /**
-     * @return CreateTrieveCredentialDto
+     * @return CreateReson8CredentialDto
      */
-    public function asTrieve(): CreateTrieveCredentialDto
+    public function asReson8(): CreateReson8CredentialDto
     {
-        if (!($this->value instanceof CreateTrieveCredentialDto && $this->provider === 'trieve')) {
+        if (!($this->value instanceof CreateReson8CredentialDto && $this->provider === 'reson8')) {
             throw new Exception(
-                "Expected trieve; got " . $this->provider . " with value of type " . get_debug_type($this->value),
+                "Expected reson8; got " . $this->provider . " with value of type " . get_debug_type($this->value),
             );
         }
 
@@ -2259,6 +2411,10 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
                 $value = $this->asGohighlevel()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'google-vertex':
+                $value = $this->asGoogleVertex()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'google':
                 $value = $this->asGoogle()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -2273,6 +2429,10 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
                 break;
             case 'langfuse':
                 $value = $this->asLangfuse()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'datadog':
+                $value = $this->asDatadog()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case 'lmnt':
@@ -2311,6 +2471,10 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
                 $value = $this->asS3()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 's3-compatible':
+                $value = $this->asS3Compatible()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'supabase':
                 $value = $this->asSupabase()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -2347,6 +2511,10 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
                 $value = $this->asXai()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'microsoft':
+                $value = $this->asMicrosoft()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'neuphonic':
                 $value = $this->asNeuphonic()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -2367,8 +2535,8 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
                 $value = $this->asSoniox()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
-            case 'trieve':
-                $value = $this->asTrieve()->jsonSerialize();
+            case 'reson8':
+                $value = $this->asReson8()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case 'google.calendar.oauth2-client':
@@ -2513,6 +2681,9 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
             case 'gohighlevel':
                 $args['value'] = CreateGoHighLevelCredentialDto::jsonDeserialize($data);
                 break;
+            case 'google-vertex':
+                $args['value'] = CreateGoogleVertexCredentialDto::jsonDeserialize($data);
+                break;
             case 'google':
                 $args['value'] = CreateGoogleCredentialDto::jsonDeserialize($data);
                 break;
@@ -2524,6 +2695,9 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
                 break;
             case 'langfuse':
                 $args['value'] = CreateLangfuseCredentialDto::jsonDeserialize($data);
+                break;
+            case 'datadog':
+                $args['value'] = CreateDatadogCredentialDto::jsonDeserialize($data);
                 break;
             case 'lmnt':
                 $args['value'] = CreateLmntCredentialDto::jsonDeserialize($data);
@@ -2552,6 +2726,9 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
             case 's3':
                 $args['value'] = CreateS3CredentialDto::jsonDeserialize($data);
                 break;
+            case 's3-compatible':
+                $args['value'] = CreateS3CompatibleCredentialDto::jsonDeserialize($data);
+                break;
             case 'supabase':
                 $args['value'] = CreateSupabaseCredentialDto::jsonDeserialize($data);
                 break;
@@ -2579,6 +2756,9 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
             case 'xai':
                 $args['value'] = CreateXAiCredentialDto::jsonDeserialize($data);
                 break;
+            case 'microsoft':
+                $args['value'] = CreateMicrosoftCredentialDto::jsonDeserialize($data);
+                break;
             case 'neuphonic':
                 $args['value'] = CreateNeuphonicCredentialDto::jsonDeserialize($data);
                 break;
@@ -2594,8 +2774,8 @@ class UpdateWorkflowDtoCredentialsItem extends JsonSerializableType
             case 'soniox':
                 $args['value'] = CreateSonioxCredentialDto::jsonDeserialize($data);
                 break;
-            case 'trieve':
-                $args['value'] = CreateTrieveCredentialDto::jsonDeserialize($data);
+            case 'reson8':
+                $args['value'] = CreateReson8CredentialDto::jsonDeserialize($data);
                 break;
             case 'google.calendar.oauth2-client':
                 $args['value'] = CreateGoogleCalendarOAuth2ClientCredentialDto::jsonDeserialize($data);

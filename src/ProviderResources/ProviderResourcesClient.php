@@ -18,6 +18,7 @@ use JsonException;
 use Psr\Http\Client\ClientExceptionInterface;
 use Vapi\ProviderResources\Types\ProviderResourceControllerCreateProviderResourceRequestProvider;
 use Vapi\ProviderResources\Types\ProviderResourceControllerCreateProviderResourceRequestResourceName;
+use Vapi\ProviderResources\Requests\ProviderResourceControllerCreateProviderResourceRequest;
 use Vapi\Types\ProviderResource;
 use Vapi\ProviderResources\Types\ProviderResourceControllerGetProviderResourceRequestProvider;
 use Vapi\ProviderResources\Types\ProviderResourceControllerGetProviderResourceRequestResourceName;
@@ -25,6 +26,7 @@ use Vapi\ProviderResources\Types\ProviderResourceControllerDeleteProviderResourc
 use Vapi\ProviderResources\Types\ProviderResourceControllerDeleteProviderResourceRequestResourceName;
 use Vapi\ProviderResources\Types\ProviderResourceControllerUpdateProviderResourceRequestProvider;
 use Vapi\ProviderResources\Types\ProviderResourceControllerUpdateProviderResourceRequestResourceName;
+use Vapi\ProviderResources\Requests\ProviderResourceControllerUpdateProviderResourceRequest;
 
 class ProviderResourcesClient
 {
@@ -63,6 +65,8 @@ class ProviderResourcesClient
     }
 
     /**
+     * Returns a paginated list of provider resources for the authenticated organization. Filter pronunciation dictionaries by provider, resource ID, or creation and update timestamps.
+     *
      * @param value-of<ProviderResourceControllerGetProviderResourcesPaginatedRequestProvider> $provider The provider (e.g., 11labs)
      * @param value-of<ProviderResourceControllerGetProviderResourcesPaginatedRequestResourceName> $resourceName The resource name (e.g., pronunciation-dictionary)
      * @param ProviderResourceControllerGetProviderResourcesPaginatedRequest $request
@@ -93,6 +97,9 @@ class ProviderResourcesClient
         }
         if ($request->sortOrder != null) {
             $query['sortOrder'] = $request->sortOrder;
+        }
+        if ($request->sortBy != null) {
+            $query['sortBy'] = $request->sortBy;
         }
         if ($request->limit != null) {
             $query['limit'] = $request->limit;
@@ -152,8 +159,11 @@ class ProviderResourcesClient
     }
 
     /**
+     * Creates a pronunciation-dictionary resource for a supported provider, currently Cartesia or ElevenLabs.
+     *
      * @param value-of<ProviderResourceControllerCreateProviderResourceRequestProvider> $provider The provider (e.g., 11labs)
      * @param value-of<ProviderResourceControllerCreateProviderResourceRequestResourceName> $resourceName The resource name (e.g., pronunciation-dictionary)
+     * @param ProviderResourceControllerCreateProviderResourceRequest $request
      * @param ?array{
      *   baseUrl?: string,
      *   maxRetries?: int,
@@ -166,7 +176,7 @@ class ProviderResourcesClient
      * @throws VapiException
      * @throws VapiApiException
      */
-    public function providerResourceControllerCreateProviderResource(string $provider, string $resourceName, ?array $options = null): ?ProviderResource
+    public function providerResourceControllerCreateProviderResource(string $provider, string $resourceName, ProviderResourceControllerCreateProviderResourceRequest $request, ?array $options = null): ?ProviderResource
     {
         $options = array_merge($this->options, $options ?? []);
         try {
@@ -175,6 +185,7 @@ class ProviderResourcesClient
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
                     path: "provider/{$provider}/{$resourceName}",
                     method: HttpMethod::POST,
+                    body: $request->body,
                 ),
                 $options,
             );
@@ -199,9 +210,11 @@ class ProviderResourcesClient
     }
 
     /**
+     * Returns the provider resource identified by its Vapi resource ID.
+     *
      * @param value-of<ProviderResourceControllerGetProviderResourceRequestProvider> $provider The provider (e.g., 11labs)
      * @param value-of<ProviderResourceControllerGetProviderResourceRequestResourceName> $resourceName The resource name (e.g., pronunciation-dictionary)
-     * @param string $id
+     * @param string $id The unique identifier of the provider resource.
      * @param ?array{
      *   baseUrl?: string,
      *   maxRetries?: int,
@@ -247,9 +260,11 @@ class ProviderResourcesClient
     }
 
     /**
+     * Deletes the provider resource identified by its Vapi resource ID.
+     *
      * @param value-of<ProviderResourceControllerDeleteProviderResourceRequestProvider> $provider The provider (e.g., 11labs)
      * @param value-of<ProviderResourceControllerDeleteProviderResourceRequestResourceName> $resourceName The resource name (e.g., pronunciation-dictionary)
-     * @param string $id
+     * @param string $id The unique identifier of the provider resource.
      * @param ?array{
      *   baseUrl?: string,
      *   maxRetries?: int,
@@ -295,9 +310,12 @@ class ProviderResourcesClient
     }
 
     /**
+     * Updates the provider resource identified by its Vapi resource ID.
+     *
      * @param value-of<ProviderResourceControllerUpdateProviderResourceRequestProvider> $provider The provider (e.g., 11labs)
      * @param value-of<ProviderResourceControllerUpdateProviderResourceRequestResourceName> $resourceName The resource name (e.g., pronunciation-dictionary)
-     * @param string $id
+     * @param string $id The unique identifier of the provider resource.
+     * @param ProviderResourceControllerUpdateProviderResourceRequest $request
      * @param ?array{
      *   baseUrl?: string,
      *   maxRetries?: int,
@@ -310,7 +328,7 @@ class ProviderResourcesClient
      * @throws VapiException
      * @throws VapiApiException
      */
-    public function providerResourceControllerUpdateProviderResource(string $provider, string $resourceName, string $id, ?array $options = null): ?ProviderResource
+    public function providerResourceControllerUpdateProviderResource(string $provider, string $resourceName, string $id, ProviderResourceControllerUpdateProviderResourceRequest $request, ?array $options = null): ?ProviderResource
     {
         $options = array_merge($this->options, $options ?? []);
         try {
@@ -319,6 +337,7 @@ class ProviderResourcesClient
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
                     path: "provider/{$provider}/{$resourceName}/{$id}",
                     method: HttpMethod::PATCH,
+                    body: $request->body,
                 ),
                 $options,
             );

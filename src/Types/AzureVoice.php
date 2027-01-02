@@ -5,6 +5,9 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Configuration for synthesizing assistant speech with Azure, including voice selection, speed, chunking, caching, and fallback settings.
+ */
 class AzureVoice extends JsonSerializableType
 {
     /**
@@ -14,13 +17,10 @@ class AzureVoice extends JsonSerializableType
     public ?bool $cachingEnabled;
 
     /**
-     * @var (
-     *    value-of<AzureVoiceIdEnum>
-     *   |string
-     * ) $voiceId This is the provider-specific ID that will be used.
+     * @var mixed $voiceId
      */
     #[JsonProperty('voiceId')]
-    public string $voiceId;
+    public mixed $voiceId;
 
     /**
      * @var ?ChunkPlan $chunkPlan This is the plan for chunking the model output before it is sent to the voice provider.
@@ -42,10 +42,7 @@ class AzureVoice extends JsonSerializableType
 
     /**
      * @param array{
-     *   voiceId: (
-     *    value-of<AzureVoiceIdEnum>
-     *   |string
-     * ),
+     *   voiceId: mixed,
      *   cachingEnabled?: ?bool,
      *   chunkPlan?: ?ChunkPlan,
      *   speed?: ?float,

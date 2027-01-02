@@ -4,7 +4,11 @@ namespace Vapi\Types;
 
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
+use Vapi\Core\Types\ArrayType;
 
+/**
+ * Fallback configuration for transcribing speech with Google, including model and language.
+ */
 class FallbackGoogleTranscriber extends JsonSerializableType
 {
     /**
@@ -20,9 +24,19 @@ class FallbackGoogleTranscriber extends JsonSerializableType
     public ?string $language;
 
     /**
+     * Domain-specific terms and proper nouns to boost during transcription.
+     * Supported by `gemini-transcribe-live-1` (up to 1,000 terms).
+     *
+     * @var ?array<string> $customVocabulary
+     */
+    #[JsonProperty('customVocabulary'), ArrayType(['string'])]
+    public ?array $customVocabulary;
+
+    /**
      * @param array{
      *   model?: ?value-of<FallbackGoogleTranscriberModel>,
      *   language?: ?value-of<FallbackGoogleTranscriberLanguage>,
+     *   customVocabulary?: ?array<string>,
      * } $values
      */
     public function __construct(
@@ -30,6 +44,7 @@ class FallbackGoogleTranscriber extends JsonSerializableType
     ) {
         $this->model = $values['model'] ?? null;
         $this->language = $values['language'] ?? null;
+        $this->customVocabulary = $values['customVocabulary'] ?? null;
     }
 
     /**

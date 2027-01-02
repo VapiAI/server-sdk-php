@@ -14,7 +14,22 @@ class ClientMessageAssistantStarted extends JsonSerializableType
     public ?ClientMessageAssistantStartedPhoneNumber $phoneNumber;
 
     /**
-     * @var value-of<ClientMessageAssistantStartedType> $type This is the type of the message. "assistant.started" is sent when the assistant is started.
+     * This is the version label (e.g. `v3`) of the assistant the call was
+     * configured with. `null` for inline assistants, squad/workflow calls,
+     * pre-resolution assistant-request messages, and orgs not on
+     * assistant versioning.
+     *
+     * @var ?string $assistantVersion
+     */
+    #[JsonProperty('assistantVersion')]
+    public ?string $assistantVersion;
+
+    /**
+     * This is the type of the message. "assistant.started" is sent when an assistant starts on a call: once when the call starts, and again each time the call switches to another assistant. It goes to the client when `assistant.clientMessages` includes it, and to your server when you have a server URL set and `assistant.serverMessages` includes it. Both lists include it by default. After a switch, the settings of the assistant that just started apply.
+     *
+     * It isn't sent from calls that run on the GPT Live engine, and your server doesn't receive it from simulations.
+     *
+     * @var value-of<ClientMessageAssistantStartedType> $type
      */
     #[JsonProperty('type')]
     public string $type;
@@ -44,7 +59,11 @@ class ClientMessageAssistantStarted extends JsonSerializableType
     public ?CreateAssistantDto $assistant;
 
     /**
-     * @var CreateAssistantDto $newAssistant This is the assistant that was updated.
+     * This is the assistant that just started.
+     *
+     * For a saved assistant, the payload can also include its `id`, which this type doesn't list.
+     *
+     * @var CreateAssistantDto $newAssistant
      */
     #[JsonProperty('newAssistant')]
     public CreateAssistantDto $newAssistant;
@@ -54,6 +73,7 @@ class ClientMessageAssistantStarted extends JsonSerializableType
      *   type: value-of<ClientMessageAssistantStartedType>,
      *   newAssistant: CreateAssistantDto,
      *   phoneNumber?: ?ClientMessageAssistantStartedPhoneNumber,
+     *   assistantVersion?: ?string,
      *   timestamp?: ?float,
      *   call?: ?Call,
      *   customer?: ?CreateCustomerDto,
@@ -64,6 +84,7 @@ class ClientMessageAssistantStarted extends JsonSerializableType
         array $values,
     ) {
         $this->phoneNumber = $values['phoneNumber'] ?? null;
+        $this->assistantVersion = $values['assistantVersion'] ?? null;
         $this->type = $values['type'];
         $this->timestamp = $values['timestamp'] ?? null;
         $this->call = $values['call'] ?? null;

@@ -4,6 +4,7 @@ namespace Vapi\Types;
 
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
+use Vapi\Core\Types\ArrayType;
 
 class ElevenLabsPronunciationDictionary extends JsonSerializableType
 {
@@ -18,12 +19,6 @@ class ElevenLabsPronunciationDictionary extends JsonSerializableType
      */
     #[JsonProperty('dictionaryName')]
     public string $dictionaryName;
-
-    /**
-     * @var string $createdBy The user ID of the creator
-     */
-    #[JsonProperty('createdBy')]
-    public string $createdBy;
 
     /**
      * @var float $creationTimeUnix The creation time in Unix timestamp
@@ -56,15 +51,28 @@ class ElevenLabsPronunciationDictionary extends JsonSerializableType
     public ?string $description;
 
     /**
+     * @var ?string $versionName The name ElevenLabs gives this version of the dictionary.
+     */
+    #[JsonProperty('versionName')]
+    public ?string $versionName;
+
+    /**
+     * @var ?array<ElevenLabsPronunciationDictionaryRulesItem> $rules The rules in this version of the dictionary, in the shape create and update accept.
+     */
+    #[JsonProperty('rules'), ArrayType([ElevenLabsPronunciationDictionaryRulesItem::class])]
+    public ?array $rules;
+
+    /**
      * @param array{
      *   pronunciationDictionaryId: string,
      *   dictionaryName: string,
-     *   createdBy: string,
      *   creationTimeUnix: float,
      *   versionId: string,
      *   versionRulesNum: float,
      *   permissionOnResource?: ?value-of<ElevenLabsPronunciationDictionaryPermissionOnResource>,
      *   description?: ?string,
+     *   versionName?: ?string,
+     *   rules?: ?array<ElevenLabsPronunciationDictionaryRulesItem>,
      * } $values
      */
     public function __construct(
@@ -72,12 +80,13 @@ class ElevenLabsPronunciationDictionary extends JsonSerializableType
     ) {
         $this->pronunciationDictionaryId = $values['pronunciationDictionaryId'];
         $this->dictionaryName = $values['dictionaryName'];
-        $this->createdBy = $values['createdBy'];
         $this->creationTimeUnix = $values['creationTimeUnix'];
         $this->versionId = $values['versionId'];
         $this->versionRulesNum = $values['versionRulesNum'];
         $this->permissionOnResource = $values['permissionOnResource'] ?? null;
         $this->description = $values['description'] ?? null;
+        $this->versionName = $values['versionName'] ?? null;
+        $this->rules = $values['rules'] ?? null;
     }
 
     /**

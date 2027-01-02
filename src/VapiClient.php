@@ -8,11 +8,19 @@ use Vapi\Calls\CallsClient;
 use Vapi\Chats\ChatsClient;
 use Vapi\Campaigns\CampaignsClient;
 use Vapi\Sessions\SessionsClient;
+use Vapi\TrafficAllocations\TrafficAllocationsClient;
 use Vapi\PhoneNumbers\PhoneNumbersClient;
 use Vapi\Tools\ToolsClient;
+use Vapi\Skills\SkillsClient;
 use Vapi\Files\FilesClient;
 use Vapi\StructuredOutputs\StructuredOutputsClient;
+use Vapi\SimulationPersonalities\SimulationPersonalitiesClient;
+use Vapi\SimulationScenarios\SimulationScenariosClient;
+use Vapi\SimulationRuns\SimulationRunsClient;
+use Vapi\SimulationSuites\SimulationSuitesClient;
+use Vapi\Simulations\SimulationsClient;
 use Vapi\Insight\InsightClient;
+use Vapi\Board\BoardClient;
 use Vapi\Eval\EvalClient;
 use Vapi\ObservabilityScorecard\ObservabilityScorecardClient;
 use Vapi\ProviderResources\ProviderResourcesClient;
@@ -53,6 +61,11 @@ class VapiClient
     public SessionsClient $sessions;
 
     /**
+     * @var TrafficAllocationsClient $trafficAllocations
+     */
+    public TrafficAllocationsClient $trafficAllocations;
+
+    /**
      * @var PhoneNumbersClient $phoneNumbers
      */
     public PhoneNumbersClient $phoneNumbers;
@@ -61,6 +74,11 @@ class VapiClient
      * @var ToolsClient $tools
      */
     public ToolsClient $tools;
+
+    /**
+     * @var SkillsClient $skills
+     */
+    public SkillsClient $skills;
 
     /**
      * @var FilesClient $files
@@ -73,9 +91,39 @@ class VapiClient
     public StructuredOutputsClient $structuredOutputs;
 
     /**
+     * @var SimulationPersonalitiesClient $simulationPersonalities
+     */
+    public SimulationPersonalitiesClient $simulationPersonalities;
+
+    /**
+     * @var SimulationScenariosClient $simulationScenarios
+     */
+    public SimulationScenariosClient $simulationScenarios;
+
+    /**
+     * @var SimulationRunsClient $simulationRuns
+     */
+    public SimulationRunsClient $simulationRuns;
+
+    /**
+     * @var SimulationSuitesClient $simulationSuites
+     */
+    public SimulationSuitesClient $simulationSuites;
+
+    /**
+     * @var SimulationsClient $simulations
+     */
+    public SimulationsClient $simulations;
+
+    /**
      * @var InsightClient $insight
      */
     public InsightClient $insight;
+
+    /**
+     * @var BoardClient $board
+     */
+    public BoardClient $board;
 
     /**
      * @var EvalClient $eval
@@ -131,8 +179,8 @@ class VapiClient
             'Authorization' => "Bearer $token",
             'X-Fern-Language' => 'PHP',
             'X-Fern-SDK-Name' => 'Vapi',
-            'X-Fern-SDK-Version' => '2.0.0',
-            'User-Agent' => 'vapi/vapi/2.0.0',
+            'X-Fern-SDK-Version' => '2.0.1',
+            'User-Agent' => 'vapi/vapi/2.0.1',
         ];
 
         $this->options = $options ?? [];
@@ -152,11 +200,19 @@ class VapiClient
         $this->chats = new ChatsClient($this->client, $this->options);
         $this->campaigns = new CampaignsClient($this->client, $this->options);
         $this->sessions = new SessionsClient($this->client, $this->options);
+        $this->trafficAllocations = new TrafficAllocationsClient($this->client, $this->options);
         $this->phoneNumbers = new PhoneNumbersClient($this->client, $this->options);
         $this->tools = new ToolsClient($this->client, $this->options);
+        $this->skills = new SkillsClient($this->client, $this->options);
         $this->files = new FilesClient($this->client, $this->options);
         $this->structuredOutputs = new StructuredOutputsClient($this->client, $this->options);
+        $this->simulationPersonalities = new SimulationPersonalitiesClient($this->client, $this->options);
+        $this->simulationScenarios = new SimulationScenariosClient($this->client, $this->options);
+        $this->simulationRuns = new SimulationRunsClient($this->client, $this->options);
+        $this->simulationSuites = new SimulationSuitesClient($this->client, $this->options);
+        $this->simulations = new SimulationsClient($this->client, $this->options);
         $this->insight = new InsightClient($this->client, $this->options);
+        $this->board = new BoardClient($this->client, $this->options);
         $this->eval = new EvalClient($this->client, $this->options);
         $this->observabilityScorecard = new ObservabilityScorecardClient($this->client, $this->options);
         $this->providerResources = new ProviderResourcesClient($this->client, $this->options);

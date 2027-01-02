@@ -5,6 +5,9 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Fallback configuration for synthesizing assistant speech with LMNT, including voice selection, language, speed, chunking, and caching.
+ */
 class FallbackLmntVoice extends JsonSerializableType
 {
     /**
@@ -14,13 +17,10 @@ class FallbackLmntVoice extends JsonSerializableType
     public ?bool $cachingEnabled;
 
     /**
-     * @var (
-     *    value-of<FallbackLmntVoiceIdEnum>
-     *   |string
-     * ) $voiceId This is the provider-specific ID that will be used.
+     * @var mixed $voiceId
      */
     #[JsonProperty('voiceId')]
-    public string $voiceId;
+    public mixed $voiceId;
 
     /**
      * @var ?float $speed This is the speed multiplier that will be used.
@@ -42,10 +42,7 @@ class FallbackLmntVoice extends JsonSerializableType
 
     /**
      * @param array{
-     *   voiceId: (
-     *    value-of<FallbackLmntVoiceIdEnum>
-     *   |string
-     * ),
+     *   voiceId: mixed,
      *   cachingEnabled?: ?bool,
      *   speed?: ?float,
      *   language?: ?value-of<FallbackLmntVoiceLanguage>,

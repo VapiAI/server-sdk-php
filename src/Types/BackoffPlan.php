@@ -6,6 +6,9 @@ use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 use Vapi\Core\Types\ArrayType;
 
+/**
+ * Controls retry behavior for failed server requests, including strategy, maximum retries, base delay, and status codes excluded from retries.
+ */
 class BackoffPlan extends JsonSerializableType
 {
     /**
@@ -13,48 +16,41 @@ class BackoffPlan extends JsonSerializableType
      *
      * @default fixed
      *
-     * @var array<string, mixed> $type
+     * @var ?value-of<BackoffPlanType> $type
      */
-    #[JsonProperty('type'), ArrayType(['string' => 'mixed'])]
-    public array $type;
+    #[JsonProperty('type')]
+    public ?string $type;
 
     /**
-     * This is the maximum number of retries to attempt if the request fails. Defaults to 0 (no retries).
-     *
-     * @default 0
-     *
-     * @var float $maxRetries
+     * @var int $maxRetries Maximum number of retries after the initial request. For example, `3` sends the request up to 4 times. A value of `0` sends it once, with no retries. Fractions are rounded down. Defaults to 0.
      */
     #[JsonProperty('maxRetries')]
-    public float $maxRetries;
+    public int $maxRetries;
 
     /**
-     * @var float $baseDelaySeconds This is the base delay in seconds. For linear backoff, this is the delay between each retry. For exponential backoff, this is the initial delay.
+     * @var float $baseDelaySeconds Base delay in seconds. For fixed backoff, this is the delay between retries. For exponential backoff, this is the initial delay.
      */
     #[JsonProperty('baseDelaySeconds')]
     public float $baseDelaySeconds;
 
     /**
-     * This is the excluded status codes. If the response status code is in this list, the request will not be retried.
-     * By default, the request will be retried for any non-2xx status code.
-     *
-     * @var ?array<array<string, mixed>> $excludedStatusCodes
+     * @var ?array<array<string, mixed>> $excludedStatusCodes HTTP status codes that should not trigger a retry. By default, any non-2xx status code not listed here can be retried.
      */
     #[JsonProperty('excludedStatusCodes'), ArrayType([['string' => 'mixed']])]
     public ?array $excludedStatusCodes;
 
     /**
      * @param array{
-     *   type: array<string, mixed>,
-     *   maxRetries: float,
+     *   maxRetries: int,
      *   baseDelaySeconds: float,
+     *   type?: ?value-of<BackoffPlanType>,
      *   excludedStatusCodes?: ?array<array<string, mixed>>,
      * } $values
      */
     public function __construct(
         array $values,
     ) {
-        $this->type = $values['type'];
+        $this->type = $values['type'] ?? null;
         $this->maxRetries = $values['maxRetries'];
         $this->baseDelaySeconds = $values['baseDelaySeconds'];
         $this->excludedStatusCodes = $values['excludedStatusCodes'] ?? null;

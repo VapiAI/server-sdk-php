@@ -4,19 +4,18 @@ namespace Vapi\Types;
 
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
-use Vapi\Core\Types\ArrayType;
 
 class SyncVoiceLibraryDto extends JsonSerializableType
 {
     /**
-     * @var ?array<value-of<SyncVoiceLibraryDtoProvidersItem>> $providers List of providers you want to sync.
+     * @var mixed $providers
      */
-    #[JsonProperty('providers'), ArrayType(['string'])]
-    public ?array $providers;
+    #[JsonProperty('providers')]
+    public mixed $providers;
 
     /**
      * @param array{
-     *   providers?: ?array<value-of<SyncVoiceLibraryDtoProvidersItem>>,
+     *   providers?: mixed,
      * } $values
      */
     public function __construct(

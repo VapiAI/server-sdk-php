@@ -5,8 +5,20 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Realtime Gemini generation and speech-output settings, including sampling, repetition penalties, and voice configuration.
+ */
 class GoogleRealtimeConfig extends JsonSerializableType
 {
+    /**
+     * This is the speech configuration object that defines the voice settings to be used for the model's speech output.
+     * Only applicable with the Gemini Flash 2.0 Multimodal Live API.
+     *
+     * @var ?GeminiMultimodalLiveSpeechConfig $speechConfig
+     */
+    #[JsonProperty('speechConfig')]
+    public ?GeminiMultimodalLiveSpeechConfig $speechConfig;
+
     /**
      * This is the nucleus sampling parameter that controls the cumulative probability of tokens considered during text generation.
      * Only applicable with the Gemini Flash 2.0 Multimodal Live API.
@@ -44,31 +56,22 @@ class GoogleRealtimeConfig extends JsonSerializableType
     public ?float $frequencyPenalty;
 
     /**
-     * This is the speech configuration object that defines the voice settings to be used for the model's speech output.
-     * Only applicable with the Gemini Flash 2.0 Multimodal Live API.
-     *
-     * @var ?GeminiMultimodalLiveSpeechConfig $speechConfig
-     */
-    #[JsonProperty('speechConfig')]
-    public ?GeminiMultimodalLiveSpeechConfig $speechConfig;
-
-    /**
      * @param array{
+     *   speechConfig?: ?GeminiMultimodalLiveSpeechConfig,
      *   topP?: ?float,
      *   topK?: ?float,
      *   presencePenalty?: ?float,
      *   frequencyPenalty?: ?float,
-     *   speechConfig?: ?GeminiMultimodalLiveSpeechConfig,
      * } $values
      */
     public function __construct(
         array $values = [],
     ) {
+        $this->speechConfig = $values['speechConfig'] ?? null;
         $this->topP = $values['topP'] ?? null;
         $this->topK = $values['topK'] ?? null;
         $this->presencePenalty = $values['presencePenalty'] ?? null;
         $this->frequencyPenalty = $values['frequencyPenalty'] ?? null;
-        $this->speechConfig = $values['speechConfig'] ?? null;
     }
 
     /**

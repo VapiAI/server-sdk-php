@@ -35,6 +35,12 @@ class VoiceLibrary extends JsonSerializableType
     public ?string $name;
 
     /**
+     * @var ?array<string> $tags Descriptive tags for the voice, e.g. accent, age, style or use case. Keyword search matches them.
+     */
+    #[JsonProperty('tags'), ArrayType(['string'])]
+    public ?array $tags;
+
+    /**
      * @var ?string $language The language of the voice.
      */
     #[JsonProperty('language')]
@@ -81,6 +87,15 @@ class VoiceLibrary extends JsonSerializableType
      */
     #[JsonProperty('sortOrder')]
     public ?float $sortOrder;
+
+    /**
+     * The provider that produced the clone (e.g. 'xai'). The voice `provider`
+     * stays 'vapi'; this records the underlying backend. Unset for non-cloned voices.
+     *
+     * @var ?value-of<VoiceLibraryCloneBackend> $cloneBackend
+     */
+    #[JsonProperty('cloneBackend')]
+    public ?string $cloneBackend;
 
     /**
      * @var ?string $description The description of the voice.
@@ -131,6 +146,16 @@ class VoiceLibrary extends JsonSerializableType
     public DateTime $updatedAt;
 
     /**
+     * Whether this voice was cloned by the org from their own audio, as opposed
+     * to a seeded/preset voice. Drives the cloned filter and tag. Backed by a
+     * NOT NULL DEFAULT false column, so it is always present at read time.
+     *
+     * @var ?bool $isCloned
+     */
+    #[JsonProperty('isCloned')]
+    public ?bool $isCloned;
+
+    /**
      * @param array{
      *   id: string,
      *   orgId: string,
@@ -142,6 +167,7 @@ class VoiceLibrary extends JsonSerializableType
      *   providerId?: ?string,
      *   slug?: ?string,
      *   name?: ?string,
+     *   tags?: ?array<string>,
      *   language?: ?string,
      *   languageCode?: ?string,
      *   model?: ?string,
@@ -150,8 +176,10 @@ class VoiceLibrary extends JsonSerializableType
      *   accent?: ?string,
      *   previewUrl?: ?string,
      *   sortOrder?: ?float,
+     *   cloneBackend?: ?value-of<VoiceLibraryCloneBackend>,
      *   description?: ?string,
      *   credentialId?: ?string,
+     *   isCloned?: ?bool,
      * } $values
      */
     public function __construct(
@@ -161,6 +189,7 @@ class VoiceLibrary extends JsonSerializableType
         $this->providerId = $values['providerId'] ?? null;
         $this->slug = $values['slug'] ?? null;
         $this->name = $values['name'] ?? null;
+        $this->tags = $values['tags'] ?? null;
         $this->language = $values['language'] ?? null;
         $this->languageCode = $values['languageCode'] ?? null;
         $this->model = $values['model'] ?? null;
@@ -169,6 +198,7 @@ class VoiceLibrary extends JsonSerializableType
         $this->accent = $values['accent'] ?? null;
         $this->previewUrl = $values['previewUrl'] ?? null;
         $this->sortOrder = $values['sortOrder'] ?? null;
+        $this->cloneBackend = $values['cloneBackend'] ?? null;
         $this->description = $values['description'] ?? null;
         $this->credentialId = $values['credentialId'] ?? null;
         $this->id = $values['id'];
@@ -177,6 +207,7 @@ class VoiceLibrary extends JsonSerializableType
         $this->isDeleted = $values['isDeleted'];
         $this->createdAt = $values['createdAt'];
         $this->updatedAt = $values['updatedAt'];
+        $this->isCloned = $values['isCloned'] ?? null;
     }
 
     /**

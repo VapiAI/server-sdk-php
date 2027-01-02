@@ -5,6 +5,9 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Configuration for synthesizing assistant speech with MiniMax, including voice and model selection, emotion, pitch, speed, volume, region, language, text normalization, chunking, caching, and fallback settings.
+ */
 class MinimaxVoice extends JsonSerializableType
 {
     /**
@@ -20,9 +23,9 @@ class MinimaxVoice extends JsonSerializableType
     public string $voiceId;
 
     /**
-     * This is the model that will be used. Options are 'speech-02-hd' and 'speech-02-turbo'.
-     * speech-02-hd is optimized for high-fidelity applications like voiceovers and audiobooks.
-     * speech-02-turbo is designed for real-time applications with low latency.
+     * This is the model that will be used.
+     * The -hd models are optimized for high-fidelity applications like voiceovers and audiobooks.
+     * The -turbo models are designed for real-time applications with low latency.
      *
      * @default "speech-02-turbo"
      *

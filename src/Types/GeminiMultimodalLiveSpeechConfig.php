@@ -5,23 +5,34 @@ namespace Vapi\Types;
 use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 
+/**
+ * Speech-output configuration for Gemini Multimodal Live.
+ */
 class GeminiMultimodalLiveSpeechConfig extends JsonSerializableType
 {
     /**
-     * @var GeminiMultimodalLiveVoiceConfig $voiceConfig
+     * @var ?string $languageCode
+     */
+    #[JsonProperty('languageCode')]
+    public ?string $languageCode;
+
+    /**
+     * @var ?GeminiMultimodalLiveVoiceConfig $voiceConfig Voice configuration used for Gemini Multimodal Live speech output.
      */
     #[JsonProperty('voiceConfig')]
-    public GeminiMultimodalLiveVoiceConfig $voiceConfig;
+    public ?GeminiMultimodalLiveVoiceConfig $voiceConfig;
 
     /**
      * @param array{
-     *   voiceConfig: GeminiMultimodalLiveVoiceConfig,
+     *   languageCode?: ?string,
+     *   voiceConfig?: ?GeminiMultimodalLiveVoiceConfig,
      * } $values
      */
     public function __construct(
-        array $values,
+        array $values = [],
     ) {
-        $this->voiceConfig = $values['voiceConfig'];
+        $this->languageCode = $values['languageCode'] ?? null;
+        $this->voiceConfig = $values['voiceConfig'] ?? null;
     }
 
     /**

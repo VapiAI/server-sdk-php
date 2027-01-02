@@ -6,8 +6,11 @@ use Vapi\Core\Json\JsonSerializableType;
 use Vapi\Core\Json\JsonProperty;
 use DateTime;
 use Vapi\Core\Types\Date;
-use Vapi\Core\Types\ArrayType;
+use Vapi\Core\Types\Union;
 
+/**
+ * A provider-managed pronunciation-dictionary resource mirrored in Vapi, including its provider identifiers, resource data, and lifecycle information.
+ */
 class ProviderResource extends JsonSerializableType
 {
     /**
@@ -53,10 +56,13 @@ class ProviderResource extends JsonSerializableType
     public string $resourceId;
 
     /**
-     * @var array<string, mixed> $resource This is the full resource data from the provider's API.
+     * @var (
+     *    CartesiaPronunciationDictionary
+     *   |ElevenLabsPronunciationDictionary
+     * ) $resource This is the full resource data from the provider's API.
      */
-    #[JsonProperty('resource'), ArrayType(['string' => 'mixed'])]
-    public array $resource;
+    #[JsonProperty('resource'), Union(CartesiaPronunciationDictionary::class, ElevenLabsPronunciationDictionary::class)]
+    public CartesiaPronunciationDictionary|ElevenLabsPronunciationDictionary $resource;
 
     /**
      * @param array{
@@ -67,7 +73,10 @@ class ProviderResource extends JsonSerializableType
      *   provider: value-of<ProviderResourceProvider>,
      *   resourceName: value-of<ProviderResourceResourceName>,
      *   resourceId: string,
-     *   resource: array<string, mixed>,
+     *   resource: (
+     *    CartesiaPronunciationDictionary
+     *   |ElevenLabsPronunciationDictionary
+     * ),
      * } $values
      */
     public function __construct(
